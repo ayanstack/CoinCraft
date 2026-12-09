@@ -6,6 +6,7 @@ import Navbar from './Navbar';
 import MobileNav from './MobileNav';
 import ToastContainer from '../common/ToastContainer';
 import DemoBanner from '../common/DemoBanner';
+import AIChatWidget from '../ai/AIChatWidget';
 import { fetchCurrentUser } from '../../features/auth/authSlice';
 import { fetchAccounts } from '../../features/accounts/accountSlice';
 import { fetchNotifications, addLiveNotification } from '../../features/notifications/notificationSlice';
@@ -80,6 +81,9 @@ export const AppLayout = () => {
           </div>
         </main>
       </div>
+
+      {/* Floating CoinCraft AI Helpdesk Chatbot */}
+      <AIChatWidget />
 
       {/* Global Toast Container */}
       <ToastContainer />

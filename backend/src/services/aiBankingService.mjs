@@ -1,6 +1,8 @@
 import Account from "../models/Account.mjs";
 import Transaction from "../models/Transaction.mjs";
 import Beneficiary from "../models/Beneficiary.mjs";
+import User from "../models/User.mjs";
+import { LIMITS } from "../constants/index.mjs";
 
 const maskAccountNumber = (accountNumber) => {
     if (!accountNumber) return "••••••••";
@@ -189,6 +191,47 @@ export const executeBankingTool = async ({ toolName, parameters, userId }) => {
             };
         }
 
+        case "diagnose_customer_account": {
+            const [user, accounts, beneficiaries, recentFailedTx] = await Promise.all([
+                User.findById(userId).select("firstName isEmailVerified isTransactionPinSet isActive").lean(),
+                Account.find({ user: userId, status: { $ne: "CLOSED" } }).lean(),
+                Beneficiary.find({ user: userId }).lean(),
+                Transaction.findOne({ user: userId, status: "FAILED" }).sort({ createdAt: -1 }).lean(),
+            ]);
+
+            const frozenAccounts = accounts.filter((a) => a.status === "FROZEN");
+            const activeAccounts = accounts.filter((a) => a.status === "ACTIVE");
+            const openTypes = accounts.map((a) => a.accountType);
+            const activeBeneficiaries = beneficiaries.filter((b) => b.status === "ACTIVE");
+            const inactiveBeneficiaries = beneficiaries.filter((b) => b.status === "INACTIVE");
+
+            return {
+                firstName: user?.firstName || "Customer",
+                isEmailVerified: Boolean(user?.isEmailVerified),
+                isTransactionPinSet: Boolean(user?.isTransactionPinSet),
+                isUserActive: user?.isActive !== false,
+                totalOpenAccounts: accounts.length,
+                activeAccountsCount: activeAccounts.length,
+                frozenAccounts: frozenAccounts.map((a) => ({
+                    type: a.accountType,
+                    accountNumber: maskAccountNumber(a.accountNumber),
+                })),
+                openTypes,
+                canOpenSavings: !openTypes.includes("SAVINGS"),
+                canOpenCurrent: !openTypes.includes("CURRENT"),
+                activeBeneficiariesCount: activeBeneficiaries.length,
+                inactiveBeneficiariesCount: inactiveBeneficiaries.length,
+                latestFailedTx: recentFailedTx
+                    ? {
+                        type: recentFailedTx.type,
+                        amount: recentFailedTx.amount,
+                        description: recentFailedTx.description,
+                        date: recentFailedTx.createdAt,
+                    }
+                    : null,
+            };
+        }
+
         default:
             return {
                 error: `Tool '${toolName}' not supported or not authorized.`,
@@ -205,6 +248,126 @@ export const processBankingAssistantQuery = async ({ query, userId }) => {
     const q = query.toLowerCase().trim();
     const geminiKey = process.env.GEMINI_API_KEY;
     const providerStatus = geminiKey ? "CONFIGURED_ACTIVE" : "HONEST_UNAVAILABLE_FALLBACK";
+
+    // Intent 0A: Account Freeze / Unfreeze Troubleshooting (English + Hinglish)
+    if (
+        q.includes("freeze") ||
+        q.includes("unfreeze") ||
+        q.includes("frozen") ||
+        q.includes("account block") ||
+        q.includes("account band")
+    ) {
+        const diag = await executeBankingTool({ toolName: "diagnose_customer_account", userId });
+        if (diag.frozenAccounts.length > 0) {
+            const frozenList = diag.frozenAccounts
+                .map((a) => `• **${a.type}** (${a.accountNumber}) is currently **FROZEN**`)
+                .join("\n");
+            return {
+                reply: `I found frozen account(s) on your CoinCraft profile:\n${frozenList}\n\n**How to fix this right now:**\n1. Open the **Accounts** page.\n2. Click the green **Unfreeze** button once on that account card (wait 2-3 seconds for confirmation).\n3. While frozen, deposits, withdrawals, and transfers from that account stay blocked for security.`,
+                data: diag,
+                action: { label: "Go to Accounts & Unfreeze", path: "/accounts" },
+                verifiedFacts: true,
+                providerStatus,
+            };
+        }
+        return {
+            reply: "All of your active CoinCraft accounts are currently **ACTIVE** (none are frozen).\n\nIf you want to freeze or unfreeze any account for safety:\n1. Go to **Accounts**.\n2. Use the **Freeze / Unfreeze** toggle on the card footer.\nNote: Closed accounts cannot be unfrozen.",
+            data: diag,
+            action: { label: "Open Accounts Page", path: "/accounts" },
+            verifiedFacts: true,
+            providerStatus,
+        };
+    }
+
+    // Intent 0B: Open New Account / 409 / Account Types Help
+    if (
+        q.includes("open account") ||
+        q.includes("new account") ||
+        q.includes("account open") ||
+        q.includes("khul") ||
+        q.includes("kholna") ||
+        q.includes("409") ||
+        q.includes("current account") ||
+        q.includes("checking")
+    ) {
+        const diag = await executeBankingTool({ toolName: "diagnose_customer_account", userId });
+        const available = [];
+        if (diag.canOpenSavings) available.push("SAVINGS");
+        if (diag.canOpenCurrent) available.push("CURRENT");
+
+        const statusLine = diag.openTypes.length
+            ? `Currently open on your profile: **${diag.openTypes.join(", ")}**.`
+            : "You do not have any open accounts yet.";
+        const availableLine = available.length
+            ? `You can open: **${available.join(" or ")}** right now.`
+            : "Both **SAVINGS** and **CURRENT** accounts are already active (CoinCraft allows 1 active account per type).";
+
+        return {
+            reply: `**Account Opening Guide & Live Status:**\n• ${statusLine}\n• ${availableLine}\n\n**Why 409 happens:** CoinCraft supports **SAVINGS** and **CURRENT** accounts (max 1 active per type). If you already have a Savings account, select **Current Account** when opening another one.`,
+            data: diag,
+            action: { label: "Manage Accounts", path: "/accounts" },
+            verifiedFacts: true,
+            providerStatus,
+        };
+    }
+
+    // Intent 0C: Full Account Health Diagnostic & Customer Problem Solver
+    if (
+        q.includes("diagnose") ||
+        q.includes("problem") ||
+        q.includes("issue") ||
+        q.includes("dikkat") ||
+        q.includes("madad") ||
+        q.includes("not working") ||
+        q.includes("kaam nahi") ||
+        q.includes("check my account") ||
+        q === "help" ||
+        q.includes("help me")
+    ) {
+        const diag = await executeBankingTool({ toolName: "diagnose_customer_account", userId });
+        const findings = [];
+        let suggestedAction = { label: "Go to Dashboard", path: "/dashboard" };
+
+        if (!diag.isTransactionPinSet) {
+            findings.push("• **Transaction PIN Not Set:** Fund transfers will be blocked until you set a 4-digit PIN in **Profile & Security → Transaction PIN**.");
+            suggestedAction = { label: "Set Transaction PIN Now", path: "/profile?tab=pin" };
+        }
+        if (diag.frozenAccounts.length > 0) {
+            findings.push(`• **Frozen Account Detected:** ${diag.frozenAccounts.map((a) => `${a.type} (${a.accountNumber})`).join(", ")} cannot send or withdraw funds until unfrozen.`);
+            suggestedAction = { label: "Unfreeze Account", path: "/accounts" };
+        }
+        if (diag.totalOpenAccounts === 0) {
+            findings.push("• **No Active Bank Account:** Open a Savings or Current account first to deposit or transfer funds.");
+            suggestedAction = { label: "Open First Account", path: "/accounts?new=true" };
+        }
+        if (diag.activeBeneficiariesCount === 0) {
+            findings.push("• **No Active Beneficiaries:** Add & activate a recipient before making fund transfers.");
+            if (diag.isTransactionPinSet && diag.frozenAccounts.length === 0) {
+                suggestedAction = { label: "Add Beneficiary", path: "/beneficiaries?new=true" };
+            }
+        }
+        if (diag.latestFailedTx) {
+            findings.push(`• **Recent Failed Transaction:** ${diag.latestFailedTx.type} of ₹${Number(diag.latestFailedTx.amount).toLocaleString("en-IN")} (${diag.latestFailedTx.description || "No description"}).`);
+        }
+
+        if (findings.length === 0) {
+            return {
+                reply: `Everything on your CoinCraft profile looks healthy, **${diag.firstName}**!\n\n• **Active Accounts:** ${diag.activeAccountsCount} (${diag.openTypes.join(", ")})\n• **Transaction PIN:** Configured\n• **Active Beneficiaries:** ${diag.activeBeneficiariesCount}\n• **Daily Transfer Limit:** ₹${LIMITS.DAILY_TRANSFER_LIMIT.toLocaleString("en-IN")}\n\nTell me specifically what error or page you're facing an issue with (e.g., *Transfer fail*, *Account freeze*, *Statement download*, *Wrong PIN*), and I'll walk you through the fix.`,
+                data: diag,
+                action: { label: "Open Fund Transfer", path: "/transfer" },
+                verifiedFacts: true,
+                providerStatus,
+            };
+        }
+
+        return {
+            reply: `I scanned your CoinCraft profile and found these items that may cause issues:\n\n${findings.join("\n")}\n\nAsk me about any specific error (e.g., *"Transfer failed"*, *"PIN bhool gaye"*, *"Beneficiary add nahi ho raha"*) for exact steps.`,
+            data: diag,
+            action: suggestedAction,
+            verifiedFacts: true,
+            providerStatus,
+        };
+    }
 
     // Intent 1: Account Balance
     if (q.includes("balance") || q.includes("kitna paisa") || q.includes("account summary") || q.includes("total money")) {
@@ -278,31 +441,55 @@ export const processBankingAssistantQuery = async ({ query, userId }) => {
         };
     }
 
-    // Intent 5: Explain Transaction Statuses
-    if (q.includes("status") || q.includes("failed transaction") || q.includes("pending") || q.includes("why failed")) {
+    // Intent 5: Explain Transaction Statuses & Failed/Transfer Troubleshooting
+    if (
+        q.includes("status") ||
+        q.includes("failed transaction") ||
+        q.includes("transfer fail") ||
+        q.includes("payment fail") ||
+        q.includes("nahi ja raha") ||
+        q.includes("pending") ||
+        q.includes("why failed")
+    ) {
+        const diag = await executeBankingTool({ toolName: "diagnose_customer_account", userId });
+        const hints = [];
+        if (!diag.isTransactionPinSet) hints.push("• Your **4-digit Transaction PIN** is not set yet (set it in Profile → Transaction PIN).");
+        if (diag.frozenAccounts.length > 0) hints.push("• At least one account is **FROZEN** — unfreeze it on the Accounts page first.");
+        if (diag.activeBeneficiariesCount === 0) hints.push("• You have **0 active beneficiaries** — add or activate one on the Beneficiaries page.");
+
+        const liveCheckSection = hints.length
+            ? `\n\n**Live Issues Found on Your Account:**\n${hints.join("\n")}`
+            : `\n\n**Common Transfer Checks:**\n• Daily transfer limit is **₹${LIMITS.DAILY_TRANSFER_LIMIT.toLocaleString("en-IN")}**.\n• Ensure your source account has sufficient balance and you entered the exact 4-digit Transaction PIN.`;
+
         return {
-            reply: "CoinCraft Transaction Status Explanations:\n\n• **SUCCESS**: Funds have been debited/credited with strict double-entry ledger settlement.\n• **PENDING**: Transaction is currently awaiting banking network clearing or multi-step approval.\n• **FAILED**: Transaction could not be executed due to insufficient balance, incorrect 4-digit PIN, or daily limit exceeded.\n• **REVERSED**: An authorized transfer was cancelled or refunded, returning principal funds to the sender.",
-            data: null,
+            reply: `**CoinCraft Transaction Statuses & Troubleshooting:**\n\n• **SUCCESS**: Funds settled cleanly via double-entry ledger.\n• **PENDING**: Awaiting network clearing.\n• **FAILED**: Blocked due to low balance, frozen account, wrong 4-digit PIN, inactive beneficiary, or exceeding the ₹${LIMITS.DAILY_TRANSFER_LIMIT.toLocaleString("en-IN")} daily limit.\n• **REVERSED**: Transfer reversed and funds refunded.${liveCheckSection}`,
+            data: diag,
+            action: !diag.isTransactionPinSet
+                ? { label: "Set Transaction PIN", path: "/profile?tab=pin" }
+                : { label: "View Transactions", path: "/transactions" },
             verifiedFacts: true,
             providerStatus,
         };
     }
 
-    // Intent 6: Beneficiaries
+    // Intent 6: Beneficiaries (plus adding/own-account troubleshooting)
     if (q.includes("beneficiary") || q.includes("payee") || q.includes("recipient")) {
         const ben = await executeBankingTool({ toolName: "get_beneficiaries_list", userId });
+        const rulesNote = "\n\n**Beneficiary Tips:**\n• You cannot add your **own** CoinCraft account number as a beneficiary.\n• IFSC must be 11 characters (e.g. `SECB0000001`).\n• Only **ACTIVE** beneficiaries appear in Fund Transfer.";
         if (!ben.count) {
             return {
-                reply: "You do not have any registered beneficiaries yet. You can add a new beneficiary securely with their Account Number and IFSC code in the Beneficiaries tab.",
+                reply: `You do not have any active registered beneficiaries yet. Go to **Beneficiaries → Add Beneficiary** with another person's Account Number and 11-char IFSC code.${rulesNote}`,
                 data: ben,
+                action: { label: "Manage Beneficiaries", path: "/beneficiaries" },
                 verifiedFacts: true,
                 providerStatus,
             };
         }
         const benList = ben.beneficiaries.map((b) => `• **${b.name}** (A/C: ${b.accountNumber}, IFSC: ${b.ifscCode})`).join("\n");
         return {
-            reply: `You have ${ben.count} active registered beneficiary/beneficiaries:\n\n${benList}`,
+            reply: `You have ${ben.count} active registered beneficiary/beneficiaries:\n\n${benList}${rulesNote}`,
             data: ben,
+            action: { label: "Go to Beneficiaries", path: "/beneficiaries" },
             verifiedFacts: true,
             providerStatus,
         };
@@ -311,26 +498,30 @@ export const processBankingAssistantQuery = async ({ query, userId }) => {
     // Intent 7: Banking feature usage & FAQs
     if (q.includes("download") || q.includes("statement") || q.includes("pdf") || q.includes("csv")) {
         return {
-            reply: "To download your bank statements:\n1. Navigate to the **Statements** section in the main menu.\n2. Choose your primary or secondary account.\n3. Click **Download PDF** for an official stamped statement, or **Download CSV** for Excel spreadsheets.\n4. You can also click **Email Statement** to receive a copy directly in your registered email inbox.",
+            reply: "To download your bank statements:\n1. Navigate to the **Statements** section in the main menu.\n2. Choose your primary or secondary account.\n3. Click **Download PDF** for an official stamped statement, or **Export CSV** for spreadsheets.\n4. You can also click **Email Statement** to send a copy to your registered email.",
             data: null,
+            action: { label: "Open Statements", path: "/statements" },
             verifiedFacts: true,
             providerStatus,
         };
     }
 
-    if (q.includes("how to transfer") || q.includes("send money") || q.includes("transfer kaise kare")) {
+    if (q.includes("how to transfer") || q.includes("send money") || q.includes("transfer kaise")) {
         return {
-            reply: "How to transfer funds in CoinCraft:\n1. Go to the **Fund Transfer** tab.\n2. Choose your source account (Savings/Current).\n3. Select a registered recipient or add a new beneficiary.\n4. Enter the amount (minimum ₹1, maximum ₹10,00,000 daily).\n5. Authorize the transfer using your secret 4-digit Transaction PIN.",
+            reply: `How to transfer funds in CoinCraft:\n1. Make sure your 4-digit **Transaction PIN** is set (Profile → Transaction PIN).\n2. Go to **Fund Transfer**.\n3. Choose an **ACTIVE** source account (Savings/Current) and an **ACTIVE** beneficiary.\n4. Enter amount (₹1 to ₹${LIMITS.DAILY_TRANSFER_LIMIT.toLocaleString("en-IN")} daily limit) and authorize with your 4-digit PIN.`,
             data: null,
+            action: { label: "Open Fund Transfer", path: "/transfer" },
             verifiedFacts: true,
             providerStatus,
         };
     }
 
-    if (q.includes("password") || q.includes("pin") || q.includes("security") || q.includes("reset")) {
+    if (q.includes("password") || q.includes("pin") || q.includes("security") || q.includes("reset") || q.includes("bhool")) {
+        const diag = await executeBankingTool({ toolName: "diagnose_customer_account", userId });
         return {
-            reply: "Account security assistance:\n• **Change Password:** Go to Profile & Security → Security Tab → Enter current and new password.\n• **Change Transaction PIN:** Go to Profile & Security → Security Center → Set or change your 4-digit PIN.\n• **Forgot Password:** Log out and use the 'Forgot Password' link on the sign-in screen to receive a secure recovery email.",
-            data: null,
+            reply: `**Account Security & PIN Assistance:**\n• **Transaction PIN Status:** ${diag.isTransactionPinSet ? "Currently Set" : "Not Set Yet (required for transfers)"}\n• **Set / Change Transaction PIN:** Go to **Profile & Security → Transaction PIN** tab.\n• **Change Login Password:** Go to **Profile & Security → Security** tab.\n• **Forgot Password:** Sign out and click **Forgot Password** on the login page to reset instantly.`,
+            data: diag,
+            action: { label: "Open Security & PIN Settings", path: "/profile?tab=pin" },
             verifiedFacts: true,
             providerStatus,
         };
@@ -338,8 +529,9 @@ export const processBankingAssistantQuery = async ({ query, userId }) => {
 
     // Default intelligent assistant response with honest provider status
     return {
-        reply: `I am your CoinCraft AI Assistant (Engine Mode: ${geminiKey ? "Gemini Enhanced" : "Deterministic Core"}). I can securely retrieve and verify your authorized financial data. Try asking me:\n\n• *"What is my available balance?"*\n• *"Show my 5 latest transactions"*\n• *"Summarize my monthly spending"*\n• *"Compare my spending with last month"*\n• *"Explain transaction statuses"*\n• *"Who are my registered beneficiaries?"*`,
+        reply: `I am your **CoinCraft AI Copilot & Support Assistant**. Ask me any banking question or customer issue (in English or Hinglish), and I'll check your live account data and guide you.\n\n**Try asking:**\n• *"Check my account for problems"*\n• *"My account is frozen / how to unfreeze"*\n• *"Why can't I open a new account?"*\n• *"What is my available balance?"*\n• *"Show my 5 latest transactions"*\n• *"Summarize my monthly spending"*`,
         data: null,
+        action: null,
         verifiedFacts: false,
         providerStatus,
     };

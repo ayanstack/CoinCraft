@@ -1,47 +1,58 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import ProtectedRoute from './ProtectedRoute';
 import PublicRoute from './PublicRoute';
 import AdminRoute from './AdminRoute';
 import AppLayout from '../components/layout/AppLayout';
 import AdminLayout from '../components/layout/AdminLayout';
 import LoadingSpinner from '../components/common/LoadingSpinner';
+import { isChunkLoadError, reloadOnceForChunkError } from '../components/common/ErrorBoundary';
+
+const lazyWithRetry = (importer) =>
+  lazy(() =>
+    importer().catch((error) => {
+      if (isChunkLoadError(error) && reloadOnceForChunkError()) {
+        return new Promise(() => {});
+      }
+      throw error;
+    })
+  );
 
 // Lazy-loaded public marketing pages
-const HomePage = lazy(() => import('../pages/home/HomePage'));
-const AboutPage = lazy(() => import('../pages/public/AboutPage'));
-const ServicesPage = lazy(() => import('../pages/public/ServicesPage'));
-const SecurityPage = lazy(() => import('../pages/public/SecurityPage'));
-const ContactPage = lazy(() => import('../pages/public/ContactPage'));
+const HomePage = lazyWithRetry(() => import('../pages/home/HomePage'));
+const AboutPage = lazyWithRetry(() => import('../pages/public/AboutPage'));
+const ServicesPage = lazyWithRetry(() => import('../pages/public/ServicesPage'));
+const SecurityPage = lazyWithRetry(() => import('../pages/public/SecurityPage'));
+const ContactPage = lazyWithRetry(() => import('../pages/public/ContactPage'));
 
 // Lazy-loaded auth pages
-const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
-const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'));
-const VerifyEmailPage = lazy(() => import('../pages/auth/VerifyEmailPage'));
-const ForgotPasswordPage = lazy(() => import('../pages/auth/ForgotPasswordPage'));
-const ResetPasswordPage = lazy(() => import('../pages/auth/ResetPasswordPage'));
+const LoginPage = lazyWithRetry(() => import('../pages/auth/LoginPage'));
+const RegisterPage = lazyWithRetry(() => import('../pages/auth/RegisterPage'));
+const VerifyEmailPage = lazyWithRetry(() => import('../pages/auth/VerifyEmailPage'));
+const ForgotPasswordPage = lazyWithRetry(() => import('../pages/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazyWithRetry(() => import('../pages/auth/ResetPasswordPage'));
 
 // Lazy-loaded customer banking pages
-const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'));
-const AccountsPage = lazy(() => import('../pages/accounts/AccountsPage'));
-const TransferPage = lazy(() => import('../pages/transfers/TransferPage'));
-const BeneficiariesPage = lazy(() => import('../pages/beneficiaries/BeneficiariesPage'));
-const TransactionsPage = lazy(() => import('../pages/transactions/TransactionsPage'));
-const StatementsPage = lazy(() => import('../pages/statements/StatementsPage'));
-const NotificationsPage = lazy(() => import('../pages/notifications/NotificationsPage'));
-const ProfilePage = lazy(() => import('../pages/profile/ProfilePage'));
+const DashboardPage = lazyWithRetry(() => import('../pages/dashboard/DashboardPage'));
+const AccountsPage = lazyWithRetry(() => import('../pages/accounts/AccountsPage'));
+const TransferPage = lazyWithRetry(() => import('../pages/transfers/TransferPage'));
+const BeneficiariesPage = lazyWithRetry(() => import('../pages/beneficiaries/BeneficiariesPage'));
+const TransactionsPage = lazyWithRetry(() => import('../pages/transactions/TransactionsPage'));
+const StatementsPage = lazyWithRetry(() => import('../pages/statements/StatementsPage'));
+const NotificationsPage = lazyWithRetry(() => import('../pages/notifications/NotificationsPage'));
+const ProfilePage = lazyWithRetry(() => import('../pages/profile/ProfilePage'));
 
 // AI & Advisory & Support
-const AIAssistantPage = lazy(() => import('../pages/ai/AIAssistantPage'));
-const AIAnalyticsPage = lazy(() => import('../pages/ai/AIAnalyticsPage'));
-const AISavingsPage = lazy(() => import('../pages/ai/AISavingsPage'));
-const SupportPage = lazy(() => import('../pages/support/SupportPage'));
+const AIAssistantPage = lazyWithRetry(() => import('../pages/ai/AIAssistantPage'));
+const AIAnalyticsPage = lazyWithRetry(() => import('../pages/ai/AIAnalyticsPage'));
+const AISavingsPage = lazyWithRetry(() => import('../pages/ai/AISavingsPage'));
+const SupportPage = lazyWithRetry(() => import('../pages/support/SupportPage'));
 
 // Lazy-loaded admin pages
-const AdminDashboardPage = lazy(() => import('../pages/admin/AdminDashboardPage'));
-const AdminUsersPage = lazy(() => import('../pages/admin/AdminUsersPage'));
+const AdminDashboardPage = lazyWithRetry(() => import('../pages/admin/AdminDashboardPage'));
+const AdminUsersPage = lazyWithRetry(() => import('../pages/admin/AdminUsersPage'));
 
-const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
+const NotFoundPage = lazyWithRetry(() => import('../pages/NotFoundPage'));
 
 export const AppRoutes = () => {
   return (

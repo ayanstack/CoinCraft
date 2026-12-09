@@ -15,8 +15,6 @@ import {
   ChevronRight,
   ShieldAlert,
   Sparkles,
-  BarChart3,
-  Target,
   LifeBuoy,
 } from 'lucide-react';
 import { toggleSidebar } from '../../features/ui/uiSlice';
@@ -40,9 +38,7 @@ export const Sidebar = () => {
     { label: 'Beneficiaries', path: '/beneficiaries', icon: Users },
     { label: 'Transactions', path: '/transactions', icon: Receipt },
     { label: 'Statements', path: '/statements', icon: FileText },
-    { label: 'AI Assistant', path: '/ai-assistant', icon: Sparkles },
-    { label: 'Analytics', path: '/analytics', icon: BarChart3 },
-    { label: 'Smart Savings', path: '/savings', icon: Target },
+    { label: 'CoinCraft AI', path: '/ai-assistant', icon: Sparkles },
     { label: '24x7 Support', path: '/support', icon: LifeBuoy },
     {
       label: 'Notifications',

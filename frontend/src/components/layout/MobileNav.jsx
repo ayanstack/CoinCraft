@@ -13,6 +13,8 @@ import {
   UserCheck,
   LogOut,
   ShieldAlert,
+  Sparkles,
+  LifeBuoy,
 } from 'lucide-react';
 import { setMobileSidebarOpen } from '../../features/ui/uiSlice';
 import { logoutUser } from '../../features/auth/authSlice';
@@ -46,6 +48,8 @@ export const MobileNav = () => {
     { label: 'Beneficiaries', path: '/beneficiaries', icon: Users },
     { label: 'Transactions', path: '/transactions', icon: Receipt },
     { label: 'Statements', path: '/statements', icon: FileText },
+    { label: 'CoinCraft AI', path: '/ai-assistant', icon: Sparkles },
+    { label: '24x7 Support', path: '/support', icon: LifeBuoy },
     {
       label: 'Notifications',
       path: '/notifications',

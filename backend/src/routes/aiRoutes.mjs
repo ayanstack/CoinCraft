@@ -28,6 +28,7 @@ router.post("/chat", protect, async (req, res) => {
             success: true,
             reply: response.reply,
             data: response.data,
+            action: response.action || null,
             verifiedFacts: response.verifiedFacts,
         });
     } catch (error) {
