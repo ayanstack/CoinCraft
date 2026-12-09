@@ -151,28 +151,56 @@ const accountSlice = createSlice({
       })
 
       // Freeze / Unfreeze / Close / SetPrimary
+      .addCase(freezeAccount.pending, (state) => {
+        state.isMutating = true;
+      })
       .addCase(freezeAccount.fulfilled, (state, action) => {
+        state.isMutating = false;
         const idx = state.accounts.findIndex((a) => (a.id || a._id) === (action.payload.id || action.payload._id));
         if (idx !== -1) state.accounts[idx] = { ...state.accounts[idx], ...action.payload };
         if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === (action.payload.id || action.payload._id)) {
           state.selectedAccount = { ...state.selectedAccount, ...action.payload };
         }
+      })
+      .addCase(freezeAccount.rejected, (state, action) => {
+        state.isMutating = false;
+        state.error = action.payload;
+      })
+      .addCase(unfreezeAccount.pending, (state) => {
+        state.isMutating = true;
       })
       .addCase(unfreezeAccount.fulfilled, (state, action) => {
+        state.isMutating = false;
         const idx = state.accounts.findIndex((a) => (a.id || a._id) === (action.payload.id || action.payload._id));
         if (idx !== -1) state.accounts[idx] = { ...state.accounts[idx], ...action.payload };
         if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === (action.payload.id || action.payload._id)) {
           state.selectedAccount = { ...state.selectedAccount, ...action.payload };
         }
       })
+      .addCase(unfreezeAccount.rejected, (state, action) => {
+        state.isMutating = false;
+        state.error = action.payload;
+      })
+      .addCase(closeAccount.pending, (state) => {
+        state.isMutating = true;
+      })
       .addCase(closeAccount.fulfilled, (state, action) => {
+        state.isMutating = false;
         const payloadId = action.payload.id || action.payload._id;
         state.accounts = state.accounts.filter((a) => (a.id || a._id) !== payloadId);
         if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === payloadId) {
           state.selectedAccount = state.accounts[0] || null;
         }
       })
+      .addCase(closeAccount.rejected, (state, action) => {
+        state.isMutating = false;
+        state.error = action.payload;
+      })
+      .addCase(setPrimaryAccount.pending, (state) => {
+        state.isMutating = true;
+      })
       .addCase(setPrimaryAccount.fulfilled, (state, action) => {
+        state.isMutating = false;
         state.accounts = state.accounts.map((a) => ({
           ...a,
           isPrimary: (a.id || a._id) === (action.payload.id || action.payload._id),
@@ -180,6 +208,10 @@ const accountSlice = createSlice({
         if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === (action.payload.id || action.payload._id)) {
           state.selectedAccount = { ...state.selectedAccount, isPrimary: true };
         }
+      })
+      .addCase(setPrimaryAccount.rejected, (state, action) => {
+        state.isMutating = false;
+        state.error = action.payload;
       });
   },
 });

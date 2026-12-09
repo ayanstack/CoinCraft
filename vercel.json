@@ -1,4 +1,17 @@
-﻿{
+{
+    "redirects": [
+        {
+            "source": "/(.*)",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "secure-bank-drab.vercel.app"
+                }
+            ],
+            "destination": "https://coincraft-banking.vercel.app/$1",
+            "permanent": false
+        }
+    ],
     "rewrites": [
         {
             "source": "/(.*)",

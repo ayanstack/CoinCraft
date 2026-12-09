@@ -65,6 +65,20 @@ export const AccountsPage = () => {
     .filter((acc) => acc.status !== 'CLOSED')
     .map((acc) => acc.accountType);
 
+  const bothAccountTypesOpen =
+    openAccountTypes.includes('SAVINGS') && openAccountTypes.includes('CURRENT');
+
+  useEffect(() => {
+    if (!isNewAccountOpen) return;
+    if (openAccountTypes.includes(newAccountType)) {
+      if (!openAccountTypes.includes('SAVINGS')) {
+        setNewAccountType('SAVINGS');
+      } else if (!openAccountTypes.includes('CURRENT')) {
+        setNewAccountType('CURRENT');
+      }
+    }
+  }, [isNewAccountOpen, accounts]);
+
   const openNewAccountModal = () => {
     setCreateError('');
     if (openAccountTypes.includes('SAVINGS') && !openAccountTypes.includes('CURRENT')) {
@@ -405,8 +419,9 @@ export const AccountsPage = () => {
                   {!acc.isPrimary && !isClosed && (
                     <button
                       type="button"
+                      disabled={isMutating}
                       onClick={() => handleSetPrimary(acc)}
-                      className="text-[#94B4DB] hover:text-white font-semibold hover:underline inline-flex items-center gap-1"
+                      className="text-[#94B4DB] hover:text-white font-semibold hover:underline inline-flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Star className="w-3.5 h-3.5" /> Make Primary
                     </button>
@@ -421,8 +436,9 @@ export const AccountsPage = () => {
                     {!isClosed && (
                       <button
                         type="button"
+                        disabled={isMutating}
                         onClick={() => handleFreezeToggle(acc)}
-                        className={`font-semibold inline-flex items-center gap-1 ${isFrozen
+                        className={`font-semibold inline-flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed ${isFrozen
                             ? 'text-emerald-400 hover:underline'
                             : 'text-amber-400 hover:underline'
                           }`}
@@ -442,8 +458,9 @@ export const AccountsPage = () => {
                     {!isClosed && !acc.isPrimary && (
                       <button
                         type="button"
+                        disabled={isMutating}
                         onClick={() => setCloseConfirmAccount(acc)}
-                        className="text-[#D62839] font-semibold hover:underline inline-flex items-center gap-1"
+                        className="text-[#D62839] font-semibold hover:underline inline-flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <XCircle className="w-3.5 h-3.5" /> Close
                       </button>
@@ -488,14 +505,17 @@ export const AccountsPage = () => {
                   <button
                     key={type}
                     type="button"
+                    disabled={alreadyOpen}
                     onClick={() => {
                       setNewAccountType(type);
                       setCreateError('');
                     }}
-                    className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
-                      newAccountType === type
-                        ? 'border-[#D62839] bg-[#D62839]/15 text-[#F7FAFF] shadow-sm'
-                        : 'border-[#1E4578] bg-[#081526] text-[#94B4DB] hover:bg-[#12325E] hover:text-[#F7FAFF]'
+                    className={`p-3.5 rounded-xl border text-left transition-all ${
+                      alreadyOpen
+                        ? 'border-[#1E4578] bg-[#081526]/50 text-[#94B4DB]/60 opacity-60 cursor-not-allowed'
+                        : newAccountType === type
+                          ? 'border-[#D62839] bg-[#D62839]/15 text-[#F7FAFF] shadow-sm cursor-pointer'
+                          : 'border-[#1E4578] bg-[#081526] text-[#94B4DB] hover:bg-[#12325E] hover:text-[#F7FAFF] cursor-pointer'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
@@ -536,7 +556,13 @@ export const AccountsPage = () => {
             >
               Cancel
             </Button>
-            <Button type="submit" variant="primary" size="md" isLoading={isMutating}>
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              isLoading={isMutating}
+              disabled={bothAccountTypesOpen || openAccountTypes.includes(newAccountType)}
+            >
               Confirm & Open Account
             </Button>
           </div>

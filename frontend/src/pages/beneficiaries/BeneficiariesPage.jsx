@@ -112,6 +112,14 @@ export const BeneficiariesPage = () => {
           })
         );
         setEditingBeneficiary(null);
+      } else {
+        dispatch(
+          addToast({
+            type: 'error',
+            title: 'Update Failed',
+            message: result.payload || 'Unable to update beneficiary.',
+          })
+        );
       }
     } else {
       const result = await dispatch(
@@ -132,6 +140,14 @@ export const BeneficiariesPage = () => {
         setIsAddModalOpen(false);
         searchParams.delete('new');
         setSearchParams(searchParams);
+      } else {
+        dispatch(
+          addToast({
+            type: 'error',
+            title: 'Unable to Add Beneficiary',
+            message: result.payload || 'Please verify the account number and IFSC code.',
+          })
+        );
       }
     }
   };
@@ -148,6 +164,14 @@ export const BeneficiariesPage = () => {
           type: 'info',
           title: 'Beneficiary Removed',
           message: 'The beneficiary was removed from your list.',
+        })
+      );
+    } else {
+      dispatch(
+        addToast({
+          type: 'error',
+          title: 'Remove Failed',
+          message: result.payload || 'Unable to remove beneficiary.',
         })
       );
     }
