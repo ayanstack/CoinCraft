@@ -410,8 +410,17 @@ export const DashboardPage = () => {
                       {recentTransactions.map((tx) => {
                         const isCredit =
                           tx.type === 'DEPOSIT' ||
+                          tx.type === 'REFUND' ||
+                          tx.type === 'REVERSAL' ||
                           tx.type === 'TRANSFER_IN' ||
-                          tx.type === 'INTEREST';
+                          tx.type === 'INTEREST' ||
+                          (tx.type === 'TRANSFER' &&
+                            (tx.reference?.endsWith('-CR') ||
+                              (tx.balanceAfter != null &&
+                                tx.balanceBefore != null &&
+                                Number(tx.balanceAfter) > Number(tx.balanceBefore))));
+                        const isSuccessStatus =
+                          tx.status === 'SUCCESS' || tx.status === 'COMPLETED';
                         return (
                           <tr
                             key={tx.id || tx._id || tx.transactionId}
@@ -439,7 +448,7 @@ export const DashboardPage = () => {
                             <td className="py-3.5 px-5 text-center">
                               <Badge
                                 variant={
-                                  tx.status === 'COMPLETED'
+                                  isSuccessStatus
                                     ? 'success'
                                     : tx.status === 'FAILED'
                                     ? 'danger'
@@ -447,7 +456,7 @@ export const DashboardPage = () => {
                                 }
                                 size="xs"
                               >
-                                {tx.status || 'COMPLETED'}
+                                {tx.status || 'SUCCESS'}
                               </Badge>
                             </td>
                           </tr>

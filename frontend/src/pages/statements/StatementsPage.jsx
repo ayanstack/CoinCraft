@@ -222,12 +222,11 @@ export const StatementsPage = () => {
               Net Cash Flow
             </span>
             <div
-              className={`text-xl font-extrabold mt-1 ${
-                (summary.netCashFlow || 0) >= 0 ? 'text-emerald-400' : 'text-[#D62839]'
-              }`}
+              className={`text-xl font-extrabold mt-1 ${(summary.netCashFlow ?? summary.netChange ?? 0) >= 0 ? 'text-emerald-400' : 'text-[#D62839]'
+                }`}
             >
-              {(summary.netCashFlow || 0) >= 0 ? '+' : ''}
-              {formatCurrency(summary.netCashFlow || 0)}
+              {(summary.netCashFlow ?? summary.netChange ?? 0) >= 0 ? '+' : ''}
+              {formatCurrency(summary.netCashFlow ?? summary.netChange ?? 0)}
             </div>
             <span className="text-[10px] text-[#94B4DB] mt-1 block">During period</span>
           </Card>
@@ -253,22 +252,20 @@ export const StatementsPage = () => {
           <button
             type="button"
             onClick={() => setActiveTab('full')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-              activeTab === 'full'
-                ? 'bg-[#D62839] text-white shadow-sm'
-                : 'text-[#94B4DB] hover:text-white'
-            }`}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${activeTab === 'full'
+              ? 'bg-[#D62839] text-white shadow-sm'
+              : 'text-[#94B4DB] hover:text-white'
+              }`}
           >
             Full Statement
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('mini')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-              activeTab === 'mini'
-                ? 'bg-[#D62839] text-white shadow-sm'
-                : 'text-[#94B4DB] hover:text-white'
-            }`}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${activeTab === 'mini'
+              ? 'bg-[#D62839] text-white shadow-sm'
+              : 'text-[#94B4DB] hover:text-white'
+              }`}
           >
             Mini Statement (Latest 5)
           </button>
@@ -353,8 +350,15 @@ export const StatementsPage = () => {
                   {transactionsToDisplay.map((tx) => {
                     const isCredit =
                       tx.type === 'DEPOSIT' ||
+                      tx.type === 'REFUND' ||
+                      tx.type === 'REVERSAL' ||
                       tx.type === 'TRANSFER_IN' ||
-                      tx.type === 'INTEREST';
+                      tx.type === 'INTEREST' ||
+                      (tx.type === 'TRANSFER' &&
+                        (tx.reference?.endsWith('-CR') ||
+                          (tx.balanceAfter != null &&
+                            tx.balanceBefore != null &&
+                            Number(tx.balanceAfter) > Number(tx.balanceBefore))));
 
                     return (
                       <tr

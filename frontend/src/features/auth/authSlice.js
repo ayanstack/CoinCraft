@@ -298,6 +298,11 @@ const authSlice = createSlice({
       .addCase(setTransactionPin.fulfilled, (state) => {
         if (state.user) {
           state.user.isTransactionPinSet = true;
+          try {
+            localStorage.setItem('sb_user', JSON.stringify(state.user));
+          } catch {
+            // ignore storage errors
+          }
         }
         state.successMessage = 'Transaction PIN configured successfully';
       })

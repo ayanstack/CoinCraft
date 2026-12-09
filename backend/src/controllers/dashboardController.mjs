@@ -38,7 +38,7 @@ export const getDashboard = async (req, res) => {
         })
             .sort({ createdAt: -1 })
             .limit(5)
-            .select("_id type amount status reference description createdAt")
+            .select("_id type amount balanceBefore balanceAfter status reference description createdAt")
             .lean();
 
         return res.status(200).json({
@@ -72,6 +72,8 @@ export const getDashboard = async (req, res) => {
                     id: tx._id,
                     type: tx.type,
                     amount: roundMoney(tx.amount),
+                    balanceBefore: tx.balanceBefore != null ? roundMoney(tx.balanceBefore) : null,
+                    balanceAfter: tx.balanceAfter != null ? roundMoney(tx.balanceAfter) : null,
                     status: tx.status,
                     reference: tx.reference,
                     description: tx.description,

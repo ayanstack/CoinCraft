@@ -118,6 +118,15 @@ export const TransferPage = () => {
           message: `₹${Number(amount).toLocaleString('en-IN')} sent to ${selectedBeneficiary?.name || 'Beneficiary'}.`,
         })
       );
+    } else {
+      setIsConfirmModalOpen(false);
+      dispatch(
+        addToast({
+          type: 'error',
+          title: 'Transfer Failed',
+          message: result.payload || 'Unable to complete transfer. Please verify your details.',
+        })
+      );
     }
   };
 
@@ -150,7 +159,7 @@ export const TransferPage = () => {
               You must set a 4-digit Transaction PIN before executing transfers.
             </p>
             <Link
-              to="/profile?tab=security"
+              to="/profile?tab=pin"
               className="inline-block mt-2 font-bold text-white underline hover:text-amber-300"
             >
               Set Transaction PIN Now →
@@ -176,7 +185,7 @@ export const TransferPage = () => {
             </div>
 
             <div className="inline-block mt-2 text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">
-              Reference: {lastTransfer.referenceNumber || lastTransfer.id}
+              Reference: {lastTransfer.reference || lastTransfer.referenceNumber || lastTransfer.id}
             </div>
           </div>
 
@@ -321,9 +330,13 @@ export const TransferPage = () => {
                   </Link>
                 </div>
 
-                {beneficiaries.length === 0 ? (
+                {beneficiaries.filter((b) => b.status !== 'INACTIVE' && b.isActive !== false).length === 0 ? (
                   <div className="p-4 rounded-xl border border-dashed border-[#1E4578] bg-[#081526]/60 text-center">
-                    <p className="text-xs text-[#94B4DB] mb-2">No registered beneficiaries found.</p>
+                    <p className="text-xs text-[#94B4DB] mb-2">
+                      {beneficiaries.length === 0
+                        ? 'No registered beneficiaries found.'
+                        : 'All registered beneficiaries are currently inactive.'}
+                    </p>
                     <Button
                       variant="outline"
                       size="sm"
@@ -331,7 +344,7 @@ export const TransferPage = () => {
                       icon={PlusCircle}
                       className="text-xs"
                     >
-                      Register First Beneficiary
+                      {beneficiaries.length === 0 ? 'Register First Beneficiary' : 'Manage Beneficiaries'}
                     </Button>
                   </div>
                 ) : (
@@ -341,11 +354,13 @@ export const TransferPage = () => {
                     className="w-full py-2.5 px-3.5 rounded-lg border border-[#1E4578] bg-[#081526] text-xs font-medium text-[#F7FAFF] focus:outline-none focus:ring-2 focus:ring-[#D62839]/40 focus:border-[#D62839]"
                   >
                     <option value="">-- Choose Beneficiary --</option>
-                    {beneficiaries.map((b) => (
-                      <option key={b.id || b._id} value={b.id || b._id}>
-                        {b.name} — {maskAccountNumber(b.accountNumber)} ({b.ifscCode})
-                      </option>
-                    ))}
+                    {beneficiaries
+                      .filter((b) => b.status !== 'INACTIVE' && b.isActive !== false)
+                      .map((b) => (
+                        <option key={b.id || b._id} value={b.id || b._id}>
+                          {b.name} — {maskAccountNumber(b.accountNumber)} ({b.ifscCode})
+                        </option>
+                      ))}
                   </select>
                 )}
                 {validationErrors.beneficiaryId && (

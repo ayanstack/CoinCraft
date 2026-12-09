@@ -607,7 +607,7 @@ export const forgotPassword = async (req, res) => {
                 /^http:\/\/localhost:\d+$/.test(requestOrigin));
         const fallbackClientUrl = process.env.CLIENT_URL
             ? process.env.CLIENT_URL.split(",")[0].trim().replace(/\/$/, "")
-            : "https://secure-bank-drab.vercel.app";
+            : "https://coincraft-banking.vercel.app";
         const clientUrl = isTrustedOrigin ? requestOrigin : fallbackClientUrl;
         const resetLink = `${clientUrl}/reset-password?token=${encodeURIComponent(resetToken)}`;
 

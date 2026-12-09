@@ -153,17 +153,28 @@ export const BeneficiariesPage = () => {
     }
   };
 
+  const isBeneficiaryActive = (b) => (b?.status ? b.status === 'ACTIVE' : b?.isActive !== false);
+
   const handleToggleStatus = async (beneficiary) => {
     const id = beneficiary.id || beneficiary._id;
-    const action = beneficiary.isActive ? deactivateBeneficiary : activateBeneficiary;
+    const currentlyActive = isBeneficiaryActive(beneficiary);
+    const action = currentlyActive ? deactivateBeneficiary : activateBeneficiary;
     const result = await dispatch(action(id));
 
     if (action.fulfilled.match(result)) {
       dispatch(
         addToast({
           type: 'info',
-          title: beneficiary.isActive ? 'Beneficiary Deactivated' : 'Beneficiary Activated',
-          message: `${beneficiary.name} is now ${beneficiary.isActive ? 'Inactive' : 'Active'}.`,
+          title: currentlyActive ? 'Beneficiary Deactivated' : 'Beneficiary Activated',
+          message: `${beneficiary.name} is now ${currentlyActive ? 'Inactive' : 'Active'}.`,
+        })
+      );
+    } else {
+      dispatch(
+        addToast({
+          type: 'error',
+          title: 'Status Update Failed',
+          message: result.payload || 'Unable to update beneficiary status.',
         })
       );
     }
@@ -259,8 +270,8 @@ export const BeneficiariesPage = () => {
                       </div>
                     </div>
 
-                    <Badge variant={b.isActive !== false ? 'success' : 'warning'} size="xs">
-                      {b.isActive !== false ? 'Active' : 'Inactive'}
+                    <Badge variant={isBeneficiaryActive(b) ? 'success' : 'warning'} size="xs">
+                      {isBeneficiaryActive(b) ? 'Active' : 'Inactive'}
                     </Badge>
                   </div>
 
@@ -304,9 +315,9 @@ export const BeneficiariesPage = () => {
                       type="button"
                       onClick={() => handleToggleStatus(b)}
                       className="p-1.5 rounded-lg text-[#94B4DB] hover:text-amber-300 hover:bg-[#12325E] transition-colors"
-                      title={b.isActive !== false ? 'Deactivate' : 'Activate'}
+                      title={isBeneficiaryActive(b) ? 'Deactivate' : 'Activate'}
                     >
-                      {b.isActive !== false ? (
+                      {isBeneficiaryActive(b) ? (
                         <XCircle className="w-4 h-4 text-amber-400" />
                       ) : (
                         <CheckCircle2 className="w-4 h-4 text-emerald-400" />

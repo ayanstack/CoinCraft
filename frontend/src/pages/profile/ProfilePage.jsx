@@ -69,6 +69,13 @@ export const ProfilePage = () => {
   const [isRevokingSessions, setIsRevokingSessions] = useState(false);
 
   useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam && ['profile', 'security', 'pin', 'sessions'].includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
     if (user) {
       setProfileForm({
         firstName: user.firstName || '',
@@ -367,10 +374,16 @@ export const ProfilePage = () => {
             <p className="text-xs text-[#94B4DB] mt-0.5">{user?.email}</p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3">
               <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/15 text-white font-medium">
-                Customer ID: {user?.id?.slice(-8) || 'VERIFIED'}
+                Customer ID: {(user?.id || user?._id)?.slice(-8) || 'VERIFIED'}
               </span>
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold border border-emerald-500/30">
-                Email Verified
+              <span
+                className={`text-[10px] px-2.5 py-0.5 rounded-full font-semibold border ${
+                  user?.isEmailVerified !== false
+                    ? 'bg-emerald-500/20 text-emerald-200 border-emerald-500/30'
+                    : 'bg-amber-500/20 text-amber-200 border-amber-500/30'
+                }`}
+              >
+                {user?.isEmailVerified !== false ? 'Email Verified' : 'Email Pending'}
               </span>
               <span
                 className={`text-[10px] px-2.5 py-0.5 rounded-full font-semibold border ${
@@ -698,7 +711,7 @@ export const ProfilePage = () => {
                             <span className="text-xs font-bold text-[#F7FAFF]">
                               {sess.ipAddress || '127.0.0.1'}
                             </span>
-                            {sess.isCurrentSession && (
+                            {(sess.isCurrent || sess.isCurrentSession) && (
                               <Badge variant="success" size="xs">
                                 Current Device
                               </Badge>
@@ -713,7 +726,7 @@ export const ProfilePage = () => {
                         </div>
                       </div>
 
-                      {!sess.isCurrentSession && (
+                      {!(sess.isCurrent || sess.isCurrentSession) && (
                         <button
                           type="button"
                           onClick={() => handleRevokeSingleSession(sId)}

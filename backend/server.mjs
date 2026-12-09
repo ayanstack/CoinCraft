@@ -32,6 +32,7 @@ const io = new Server(server, {
             const isAllowed =
                 allowedOrigins.includes("*") ||
                 allowedOrigins.includes(cleanOrigin) ||
+                cleanOrigin === "https://coincraft-banking.vercel.app" ||
                 cleanOrigin === "https://secure-bank-drab.vercel.app" ||
                 cleanOrigin === "https://sb-fintech-demo.vercel.app" ||
                 /^https:\/\/.*\.vercel\.app$/.test(cleanOrigin) ||

@@ -19,6 +19,7 @@ import {
 import api from '../../services/api';
 import { fetchAccounts, setSelectedAccount } from '../../features/accounts/accountSlice';
 import { fetchTransactionHistory } from '../../features/transactions/transactionSlice';
+import { addToast } from '../../features/ui/uiSlice';
 import { formatCurrency, formatDateTime, formatDateOnly, maskAccountNumber } from '../../utils/formatters';
 import Card, { CardHeader, CardTitle, CardContent } from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
@@ -26,6 +27,18 @@ import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import EmptyState from '../../components/common/EmptyState';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+
+const isCreditTransaction = (tx) =>
+  tx?.type === 'DEPOSIT' ||
+  tx?.type === 'REFUND' ||
+  tx?.type === 'REVERSAL' ||
+  tx?.type === 'TRANSFER_IN' ||
+  tx?.type === 'INTEREST' ||
+  (tx?.type === 'TRANSFER' &&
+    (tx?.reference?.endsWith('-CR') ||
+      (tx?.balanceAfter != null &&
+        tx?.balanceBefore != null &&
+        Number(tx.balanceAfter) > Number(tx.balanceBefore))));
 
 export const TransactionsPage = () => {
   const dispatch = useDispatch();
@@ -66,7 +79,13 @@ export const TransactionsPage = () => {
         });
       }
     } catch (err) {
-      console.error('AI Search failed:', err);
+      dispatch(
+        addToast({
+          type: 'error',
+          title: 'AI Search Failed',
+          message: err.response?.data?.message || 'Unable to execute natural language search.',
+        })
+      );
     } finally {
       setIsAiSearching(false);
     }
@@ -112,15 +131,15 @@ export const TransactionsPage = () => {
   const displayedTransactions = aiSearchResults !== null
     ? aiSearchResults
     : transactions.filter((tx) => {
-        if (!searchQuery.trim() || isAiSearchMode) return true;
-        const q = searchQuery.toLowerCase();
-        return (
-          tx.description?.toLowerCase().includes(q) ||
-          tx.reference?.toLowerCase().includes(q) ||
-          tx.transactionId?.toLowerCase().includes(q) ||
-          tx.type?.toLowerCase().includes(q)
-        );
-      });
+      if (!searchQuery.trim() || isAiSearchMode) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        tx.description?.toLowerCase().includes(q) ||
+        tx.reference?.toLowerCase().includes(q) ||
+        tx.transactionId?.toLowerCase().includes(q) ||
+        tx.type?.toLowerCase().includes(q)
+      );
+    });
 
   return (
     <div className="space-y-6 select-none">
@@ -218,11 +237,10 @@ export const TransactionsPage = () => {
                   handleClearAiSearch();
                 }
               }}
-              className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${
-                isAiSearchMode
-                  ? 'bg-[#D62839]/15 border-[#D62839] text-[#D62839] shadow-sm'
-                  : 'bg-[#081526] border-[#1E4578] text-[#94B4DB] hover:text-white'
-              }`}
+              className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${isAiSearchMode
+                ? 'bg-[#D62839]/15 border-[#D62839] text-[#D62839] shadow-sm'
+                : 'bg-[#081526] border-[#1E4578] text-[#94B4DB] hover:text-white'
+                }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{isAiSearchMode ? 'AI Search Active' : 'Enable AI Search'}</span>
@@ -241,9 +259,11 @@ export const TransactionsPage = () => {
                 >
                   <option value="">All Types</option>
                   <option value="DEPOSIT">Deposit</option>
-                  <option value="WITHDRAWAL">Withdrawal</option>
-                  <option value="TRANSFER_OUT">Transfer (Debit)</option>
-                  <option value="TRANSFER_IN">Transfer (Credit)</option>
+                  <option value="WITHDRAW">Withdraw</option>
+                  <option value="TRANSFER">Transfer</option>
+                  <option value="REFUND">Refund</option>
+                  <option value="REVERSAL">Reversal</option>
+                  <option value="FEE">Fee</option>
                 </select>
 
                 <select
@@ -255,9 +275,10 @@ export const TransactionsPage = () => {
                   className="w-full md:w-40 py-2.5 px-3 rounded-xl border border-[#1E4578] bg-[#081526] text-xs font-medium text-[#F7FAFF] focus:outline-none focus:ring-1 focus:ring-[#D62839]"
                 >
                   <option value="">All Statuses</option>
-                  <option value="COMPLETED">Completed</option>
+                  <option value="SUCCESS">Success</option>
                   <option value="PENDING">Pending</option>
                   <option value="FAILED">Failed</option>
+                  <option value="REVERSED">Reversed</option>
                 </select>
               </div>
             )}
@@ -348,14 +369,14 @@ export const TransactionsPage = () => {
                 </thead>
                 <tbody className="divide-y divide-[#1E4578] text-xs">
                   {displayedTransactions.map((tx) => {
-                    const isCredit =
-                      tx.type === 'DEPOSIT' ||
-                      tx.type === 'TRANSFER_IN' ||
-                      tx.type === 'INTEREST';
+                    const isCredit = isCreditTransaction(tx);
+                    const isSuccessStatus =
+                      tx.status === 'SUCCESS' || tx.status === 'COMPLETED';
+                    const refId = tx.reference || tx.transactionId;
 
                     return (
                       <tr
-                        key={tx.id || tx._id || tx.transactionId}
+                        key={tx.id || tx._id || refId}
                         className="hover:bg-[#12325E]/60 transition-colors"
                       >
                         <td className="py-3.5 px-5 text-[#94B4DB] whitespace-nowrap">
@@ -363,9 +384,9 @@ export const TransactionsPage = () => {
                         </td>
                         <td className="py-3.5 px-5 font-semibold text-[#F7FAFF] max-w-xs truncate">
                           {tx.description || 'Banking Transaction'}
-                          {tx.transactionId && (
+                          {refId && (
                             <span className="block text-[10px] text-[#94B4DB]/80 font-mono mt-0.5">
-                              ID: {tx.transactionId}
+                              Ref: {refId}
                             </span>
                           )}
                         </td>
@@ -375,9 +396,8 @@ export const TransactionsPage = () => {
                           </span>
                         </td>
                         <td
-                          className={`py-3.5 px-5 text-right font-bold whitespace-nowrap ${
-                            isCredit ? 'text-emerald-400' : 'text-[#D62839]'
-                          }`}
+                          className={`py-3.5 px-5 text-right font-bold whitespace-nowrap ${isCredit ? 'text-emerald-400' : 'text-[#D62839]'
+                            }`}
                         >
                           {isCredit ? '+ CR ' : '- DR '}
                           {formatCurrency(tx.amount)}
@@ -390,15 +410,15 @@ export const TransactionsPage = () => {
                         <td className="py-3.5 px-5 text-center">
                           <Badge
                             variant={
-                              tx.status === 'COMPLETED'
+                              isSuccessStatus
                                 ? 'success'
                                 : tx.status === 'FAILED'
-                                ? 'danger'
-                                : 'warning'
+                                  ? 'danger'
+                                  : 'warning'
                             }
                             size="xs"
                           >
-                            {tx.status || 'COMPLETED'}
+                            {tx.status || 'SUCCESS'}
                           </Badge>
                         </td>
                         <td className="py-3.5 px-5 text-center">
@@ -467,29 +487,34 @@ export const TransactionsPage = () => {
             <div className="p-4 rounded-xl bg-[#081526] text-center border border-[#1E4578]">
               <span className="text-xs text-[#94B4DB] block uppercase">Amount</span>
               <span
-                className={`text-2xl font-extrabold block mt-0.5 ${
-                  selectedTx.type?.includes('DEPOSIT') || selectedTx.type?.includes('IN')
-                    ? 'text-emerald-400'
-                    : 'text-[#D62839]'
-                }`}
+                className={`text-2xl font-extrabold block mt-0.5 ${isCreditTransaction(selectedTx)
+                  ? 'text-emerald-400'
+                  : 'text-[#D62839]'
+                  }`}
               >
                 {formatCurrency(selectedTx.amount)}
               </span>
               <span className="inline-block mt-1">
                 <Badge
-                  variant={selectedTx.status === 'COMPLETED' ? 'success' : 'warning'}
+                  variant={
+                    selectedTx.status === 'SUCCESS' || selectedTx.status === 'COMPLETED'
+                      ? 'success'
+                      : selectedTx.status === 'FAILED'
+                        ? 'danger'
+                        : 'warning'
+                  }
                   size="xs"
                 >
-                  {selectedTx.status || 'COMPLETED'}
+                  {selectedTx.status || 'SUCCESS'}
                 </Badge>
               </span>
             </div>
 
             <div className="divide-y divide-[#1E4578] bg-[#081526] rounded-xl border border-[#1E4578] p-3.5 space-y-2">
               <div className="flex justify-between py-1">
-                <span className="text-[#94B4DB]">Transaction ID:</span>
+                <span className="text-[#94B4DB]">Reference ID:</span>
                 <span className="font-mono font-semibold text-[#F7FAFF]">
-                  {selectedTx.transactionId || selectedTx.id}
+                  {selectedTx.reference || selectedTx.transactionId || selectedTx.id}
                 </span>
               </div>
               <div className="flex justify-between py-1">

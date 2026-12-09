@@ -153,23 +153,23 @@ const accountSlice = createSlice({
       // Freeze / Unfreeze / Close / SetPrimary
       .addCase(freezeAccount.fulfilled, (state, action) => {
         const idx = state.accounts.findIndex((a) => (a.id || a._id) === (action.payload.id || action.payload._id));
-        if (idx !== -1) state.accounts[idx] = action.payload;
+        if (idx !== -1) state.accounts[idx] = { ...state.accounts[idx], ...action.payload };
         if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === (action.payload.id || action.payload._id)) {
-          state.selectedAccount = action.payload;
+          state.selectedAccount = { ...state.selectedAccount, ...action.payload };
         }
       })
       .addCase(unfreezeAccount.fulfilled, (state, action) => {
         const idx = state.accounts.findIndex((a) => (a.id || a._id) === (action.payload.id || action.payload._id));
-        if (idx !== -1) state.accounts[idx] = action.payload;
+        if (idx !== -1) state.accounts[idx] = { ...state.accounts[idx], ...action.payload };
         if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === (action.payload.id || action.payload._id)) {
-          state.selectedAccount = action.payload;
+          state.selectedAccount = { ...state.selectedAccount, ...action.payload };
         }
       })
       .addCase(closeAccount.fulfilled, (state, action) => {
-        const idx = state.accounts.findIndex((a) => (a.id || a._id) === (action.payload.id || action.payload._id));
-        if (idx !== -1) state.accounts[idx] = action.payload;
-        if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === (action.payload.id || action.payload._id)) {
-          state.selectedAccount = action.payload;
+        const payloadId = action.payload.id || action.payload._id;
+        state.accounts = state.accounts.filter((a) => (a.id || a._id) !== payloadId);
+        if (state.selectedAccount && (state.selectedAccount.id || state.selectedAccount._id) === payloadId) {
+          state.selectedAccount = state.accounts[0] || null;
         }
       })
       .addCase(setPrimaryAccount.fulfilled, (state, action) => {

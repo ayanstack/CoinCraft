@@ -44,6 +44,7 @@ export const AccountsPage = () => {
   // Modal States
   const [isNewAccountOpen, setIsNewAccountOpen] = useState(searchParams.get('new') === 'true');
   const [newAccountType, setNewAccountType] = useState('SAVINGS');
+  const [createError, setCreateError] = useState('');
 
   const [depositModalAccount, setDepositModalAccount] = useState(null);
   const [depositAmount, setDepositAmount] = useState('');
@@ -59,6 +60,20 @@ export const AccountsPage = () => {
   useEffect(() => {
     dispatch(fetchAccounts());
   }, [dispatch]);
+
+  const openAccountTypes = accounts
+    .filter((acc) => acc.status !== 'CLOSED')
+    .map((acc) => acc.accountType);
+
+  const openNewAccountModal = () => {
+    setCreateError('');
+    if (openAccountTypes.includes('SAVINGS') && !openAccountTypes.includes('CURRENT')) {
+      setNewAccountType('CURRENT');
+    } else {
+      setNewAccountType('SAVINGS');
+    }
+    setIsNewAccountOpen(true);
+  };
 
   const handleCopy = (accountNumber, id) => {
     navigator.clipboard.writeText(accountNumber);
@@ -76,6 +91,7 @@ export const AccountsPage = () => {
 
   const handleCreateAccount = async (e) => {
     e.preventDefault();
+    setCreateError('');
     const result = await dispatch(createAccount({ accountType: newAccountType }));
     if (createAccount.fulfilled.match(result)) {
       dispatch(
@@ -89,11 +105,13 @@ export const AccountsPage = () => {
       searchParams.delete('new');
       setSearchParams(searchParams);
     } else {
+      const msg = result.payload || 'Unable to open account';
+      setCreateError(msg);
       dispatch(
         addToast({
           type: 'error',
           title: 'Account Creation Failed',
-          message: result.payload || 'Unable to open account',
+          message: msg,
         })
       );
     }
@@ -261,7 +279,7 @@ export const AccountsPage = () => {
         <Button
           variant="primary"
           size="sm"
-          onClick={() => setIsNewAccountOpen(true)}
+          onClick={openNewAccountModal}
           icon={PlusCircle}
         >
           Open New Account
@@ -275,7 +293,7 @@ export const AccountsPage = () => {
           title="No bank accounts opened yet"
           description="Open your first CoinCraft savings account instantly with full NetBanking privileges."
           actionLabel="Create Savings Account"
-          onAction={() => setIsNewAccountOpen(true)}
+          onAction={openNewAccountModal}
           className="py-12"
         />
       ) : (
@@ -441,29 +459,63 @@ export const AccountsPage = () => {
       {/* Modal: Open New Account */}
       <Modal
         isOpen={isNewAccountOpen}
-        onClose={() => setIsNewAccountOpen(false)}
+        onClose={() => {
+          setIsNewAccountOpen(false);
+          setCreateError('');
+        }}
         title="Open a New Bank Account"
         description="Select the type of account you wish to create under your CoinCraft profile."
       >
         <form onSubmit={handleCreateAccount} className="space-y-4">
+          {createError && (
+            <div className="p-3 rounded-xl bg-[#D62839]/15 border border-[#D62839]/40 text-xs text-rose-200 flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#D62839] flex-shrink-0 mt-0.5" />
+              <span>{createError}</span>
+            </div>
+          )}
+
           <div className="space-y-2">
-            <label className="block text-xs font-semibold text-brand-text uppercase tracking-wide">
+            <label className="block text-xs font-semibold text-[#94B4DB] uppercase tracking-wide">
               Account Type
             </label>
-            <div className="grid grid-cols-2 gap-2.5">
-              {['SAVINGS', 'CHECKING', 'SALARY', 'BUSINESS'].map((type) => (
-                <div
-                  key={type}
-                  onClick={() => setNewAccountType(type)}
-                  className={`p-3.5 rounded-xl border text-center cursor-pointer transition-all ${newAccountType === type
-                      ? 'border-[#D62839] bg-[#D62839]/15 text-[#F7FAFF] font-bold shadow-sm'
-                      : 'border-[#1E4578] bg-[#081526] text-[#94B4DB] hover:bg-[#12325E] hover:text-[#F7FAFF]'
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { type: 'SAVINGS', label: 'Savings Account', desc: 'Personal & high liquidity' },
+                { type: 'CURRENT', label: 'Current Account', desc: 'Business & frequent transfers' },
+              ].map(({ type, label, desc }) => {
+                const alreadyOpen = openAccountTypes.includes(type);
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => {
+                      setNewAccountType(type);
+                      setCreateError('');
+                    }}
+                    className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
+                      newAccountType === type
+                        ? 'border-[#D62839] bg-[#D62839]/15 text-[#F7FAFF] shadow-sm'
+                        : 'border-[#1E4578] bg-[#081526] text-[#94B4DB] hover:bg-[#12325E] hover:text-[#F7FAFF]'
                     }`}
-                >
-                  <span className="text-xs block">{type}</span>
-                </div>
-              ))}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-bold block text-[#F7FAFF]">{label}</span>
+                      {alreadyOpen && (
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">
+                          Open
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[10px] text-[#94B4DB] block mt-1">{desc}</span>
+                  </button>
+                );
+              })}
             </div>
+            {openAccountTypes.includes('SAVINGS') && openAccountTypes.includes('CURRENT') && (
+              <p className="text-[11px] text-amber-300 pt-1">
+                Both Savings and Current accounts are already active on your profile (1 per type limit).
+              </p>
+            )}
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#081526] border border-[#1E4578] text-xs text-[#F7FAFF]">
@@ -474,7 +526,14 @@ export const AccountsPage = () => {
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-3">
-            <Button variant="outline" size="md" onClick={() => setIsNewAccountOpen(false)}>
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => {
+                setIsNewAccountOpen(false);
+                setCreateError('');
+              }}
+            >
               Cancel
             </Button>
             <Button type="submit" variant="primary" size="md" isLoading={isMutating}>

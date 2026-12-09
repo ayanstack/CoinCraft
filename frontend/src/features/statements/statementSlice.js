@@ -145,7 +145,8 @@ const statementSlice = createSlice({
 
       // Mini
       .addCase(fetchMiniStatement.fulfilled, (state, action) => {
-        state.miniStatement = action.payload.transactions || [];
+        state.miniStatement =
+          action.payload.miniStatement?.transactions || action.payload.transactions || [];
       })
 
       // Full Statement
@@ -156,7 +157,8 @@ const statementSlice = createSlice({
       .addCase(fetchAccountStatement.fulfilled, (state, action) => {
         state.isLoading = false;
         state.statementData = {
-          transactions: action.payload.transactions || [],
+          transactions:
+            action.payload.statement?.transactions || action.payload.transactions || [],
           pagination: action.payload.pagination || { currentPage: 1, totalPages: 1 },
         };
       })

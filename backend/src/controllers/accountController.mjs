@@ -247,7 +247,12 @@ export const freezeAccount = async (req, res) => {
             account: {
                 id: account._id,
                 accountNumber: account.accountNumber,
+                accountType: account.accountType,
+                ifscCode: account.ifscCode,
+                balance: roundMoney(account.balance),
                 status: account.status,
+                isPrimary: account.isPrimary,
+                createdAt: account.createdAt,
             },
         });
     } catch (error) {
@@ -308,7 +313,12 @@ export const unfreezeAccount = async (req, res) => {
             account: {
                 id: account._id,
                 accountNumber: account.accountNumber,
+                accountType: account.accountType,
+                ifscCode: account.ifscCode,
+                balance: roundMoney(account.balance),
                 status: account.status,
+                isPrimary: account.isPrimary,
+                createdAt: account.createdAt,
             },
         });
     } catch (error) {
@@ -370,7 +380,12 @@ export const closeAccount = async (req, res) => {
             account: {
                 id: account._id,
                 accountNumber: account.accountNumber,
+                accountType: account.accountType,
+                ifscCode: account.ifscCode,
+                balance: roundMoney(account.balance),
                 status: account.status,
+                isPrimary: account.isPrimary,
+                createdAt: account.createdAt,
             },
         });
     } catch (error) {

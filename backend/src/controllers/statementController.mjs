@@ -32,12 +32,18 @@ const calculateStatementTotals = (transactions) =>
 
             const delta = getBalanceChange(transaction);
 
-            if (delta > 0) totals.totalCredits = addMoney(totals.totalCredits, delta);
-            if (delta < 0) totals.totalDebits = addMoney(totals.totalDebits, Math.abs(delta));
+            if (delta > 0) {
+                totals.totalCredits = addMoney(totals.totalCredits, delta);
+                totals.creditCount += 1;
+            }
+            if (delta < 0) {
+                totals.totalDebits = addMoney(totals.totalDebits, Math.abs(delta));
+                totals.debitCount += 1;
+            }
 
             return totals;
         },
-        { totalCredits: 0, totalDebits: 0 }
+        { totalCredits: 0, totalDebits: 0, creditCount: 0, debitCount: 0 }
     );
 
 const getOwnedAccount = async (accountId, userId, fields) => {
@@ -474,12 +480,13 @@ export const getStatementSummary = async (req, res) => {
             .select("type amount balanceBefore balanceAfter status createdAt")
             .lean();
 
-        const { totalCredits, totalDebits } = calculateStatementTotals(transactions);
+        const { totalCredits, totalDebits, creditCount, debitCount } = calculateStatementTotals(transactions);
 
         const openingBalance =
             transactions.length > 0
                 ? roundMoney(Number(transactions[0].balanceBefore || 0))
                 : roundMoney(Number(account.balance || 0));
+        const netChange = roundMoney(subtractMoney(totalCredits, totalDebits));
 
         return res.status(200).json({
             success: true,
@@ -496,7 +503,10 @@ export const getStatementSummary = async (req, res) => {
                 closingBalance: roundMoney(account.balance),
                 totalCredits,
                 totalDebits,
-                netChange: roundMoney(subtractMoney(totalCredits, totalDebits)),
+                creditCount,
+                debitCount,
+                netChange,
+                netCashFlow: netChange,
                 transactionCount: transactions.length,
             },
         });
