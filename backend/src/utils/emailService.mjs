@@ -11,12 +11,18 @@ const getTransporter = () => {
         return null;
     }
 
+    // Google App Passwords are 16 characters often formatted with spaces; strip whitespace for nodemailer
+    const cleanPassword = String(process.env.EMAIL_PASS).replace(/\s+/g, "").trim();
+
     cachedTransporter = nodemailer.createTransport({
         service: "gmail",
         auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASS,
+            user: String(process.env.EMAIL_USER).trim(),
+            pass: cleanPassword,
         },
+        connectionTimeout: 10000, // 10 seconds max to establish connection
+        greetingTimeout: 5000,    // 5 seconds max greeting timeout
+        socketTimeout: 15000,     // 15 seconds max inactivity timeout
     });
 
     return cachedTransporter;
@@ -39,14 +45,21 @@ export const sendEmail = async ({ to, subject, text, html, attachments }) => {
     }
 
     try {
-        const info = await transporter.sendMail({
-            from: `"SecureBank" <${process.env.EMAIL_USER}>`,
+        // Enforce a hard 12-second timeout on the send operation so requests never hang
+        const sendPromise = transporter.sendMail({
+            from: `"CoinCraft" <${process.env.EMAIL_USER}>`,
             to,
             subject,
             text,
             html,
             attachments,
         });
+
+        const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("Email sending timed out after 12s")), 12000)
+        );
+
+        const info = await Promise.race([sendPromise, timeoutPromise]);
 
         return {
             success: true,

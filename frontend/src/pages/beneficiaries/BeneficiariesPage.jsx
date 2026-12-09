@@ -183,10 +183,10 @@ export const BeneficiariesPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-brand-dark tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#F7FAFF] tracking-tight">
             Registered Beneficiaries
           </h2>
-          <p className="text-xs text-brand-muted mt-0.5">
+          <p className="text-xs text-[#94B4DB] mt-0.5">
             Manage your verified recipients for fast, automated fund transfers.
           </p>
         </div>
@@ -202,20 +202,20 @@ export const BeneficiariesPage = () => {
       </div>
 
       {/* Search Filter Bar */}
-      <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-brand-border shadow-sm max-w-md">
-        <Search className="w-4 h-4 text-brand-muted ml-1" />
+      <div className="flex items-center gap-3 bg-[#0D274D] p-3 rounded-xl border border-[#1E4578] shadow-sm max-w-md">
+        <Search className="w-4 h-4 text-[#94B4DB] ml-1" />
         <input
           type="text"
           placeholder="Search by name, account number, or IFSC..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full text-xs text-brand-dark bg-transparent focus:outline-none placeholder-brand-muted"
+          className="w-full text-xs text-[#F7FAFF] bg-transparent focus:outline-none placeholder-[#628CBF]"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery('')}
-            className="text-xs text-brand-muted hover:text-brand-dark mr-1"
+            className="text-xs text-[#94B4DB] hover:text-white mr-1"
           >
             Clear
           </button>
@@ -247,14 +247,14 @@ export const BeneficiariesPage = () => {
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-full bg-brand-light text-brand-blue font-bold flex items-center justify-center text-sm shadow-sm">
+                      <div className="w-10 h-10 rounded-full bg-[#D62839]/15 border border-[#D62839]/30 text-[#D62839] font-bold flex items-center justify-center text-sm shadow-sm">
                         {b.name?.[0]?.toUpperCase() || 'B'}
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-brand-dark">{b.name}</h4>
-                        <span className="text-[10px] text-brand-muted flex items-center gap-1">
+                        <h4 className="text-sm font-bold text-[#F7FAFF]">{b.name}</h4>
+                        <span className="text-[10px] text-[#94B4DB] flex items-center gap-1">
                           <Building className="w-3 h-3" />
-                          {b.bankName || 'SecureBank / Partner Bank'}
+                          {b.bankName || 'CoinCraft / Partner Bank'}
                         </span>
                       </div>
                     </div>
@@ -264,22 +264,22 @@ export const BeneficiariesPage = () => {
                     </Badge>
                   </div>
 
-                  <div className="space-y-2 mt-4 p-3 rounded-xl bg-brand-bg border border-brand-border text-xs">
+                  <div className="space-y-2 mt-4 p-3 rounded-xl bg-[#081526] border border-[#1E4578] text-xs">
                     <div className="flex justify-between">
-                      <span className="text-brand-muted">Account No:</span>
-                      <span className="font-mono font-semibold text-brand-dark">
+                      <span className="text-[#94B4DB]">Account No:</span>
+                      <span className="font-mono font-semibold text-[#F7FAFF]">
                         {maskAccountNumber(b.accountNumber)}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-brand-muted">IFSC Code:</span>
-                      <span className="font-mono font-semibold text-brand-dark">{b.ifscCode}</span>
+                      <span className="text-[#94B4DB]">IFSC Code:</span>
+                      <span className="font-mono font-semibold text-[#F7FAFF]">{b.ifscCode}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Footer Controls */}
-                <div className="px-5 py-3 bg-brand-bg/60 border-t border-brand-border flex items-center justify-between text-xs">
+                <div className="px-5 py-3 bg-[#081526]/60 border-t border-[#1E4578] flex items-center justify-between text-xs">
                   <Button
                     variant="primary"
                     size="sm"
@@ -294,7 +294,7 @@ export const BeneficiariesPage = () => {
                     <button
                       type="button"
                       onClick={() => handleOpenEditModal(b)}
-                      className="p-1.5 rounded-lg text-brand-muted hover:text-brand-blue hover:bg-white transition-colors"
+                      className="p-1.5 rounded-lg text-[#94B4DB] hover:text-white hover:bg-[#12325E] transition-colors"
                       title="Edit Beneficiary"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -303,23 +303,23 @@ export const BeneficiariesPage = () => {
                     <button
                       type="button"
                       onClick={() => handleToggleStatus(b)}
-                      className="p-1.5 rounded-lg text-brand-muted hover:text-amber-600 hover:bg-white transition-colors"
+                      className="p-1.5 rounded-lg text-[#94B4DB] hover:text-amber-300 hover:bg-[#12325E] transition-colors"
                       title={b.isActive !== false ? 'Deactivate' : 'Activate'}
                     >
                       {b.isActive !== false ? (
-                        <XCircle className="w-4 h-4 text-amber-600" />
+                        <XCircle className="w-4 h-4 text-amber-400" />
                       ) : (
-                        <CheckCircle2 className="w-4 h-4 text-brand-success" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                       )}
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setDeleteConfirmBeneficiary(b)}
-                      className="p-1.5 rounded-lg text-brand-muted hover:text-brand-accent hover:bg-white transition-colors"
+                      className="p-1.5 rounded-lg text-[#94B4DB] hover:text-[#D62839] hover:bg-[#12325E] transition-colors"
                       title="Delete Beneficiary"
                     >
-                      <Trash2 className="w-4 h-4 text-brand-accent" />
+                      <Trash2 className="w-4 h-4 text-[#D62839]" />
                     </button>
                   </div>
                 </div>
@@ -395,15 +395,15 @@ export const BeneficiariesPage = () => {
         title="Remove Beneficiary"
       >
         <div className="space-y-4 text-center">
-          <div className="w-14 h-14 rounded-full bg-red-50 text-brand-accent flex items-center justify-center mx-auto border border-red-200">
+          <div className="w-14 h-14 rounded-full bg-[#D62839]/15 text-[#D62839] flex items-center justify-center mx-auto border border-[#D62839]/30">
             <AlertTriangle className="w-7 h-7" />
           </div>
 
           <div>
-            <h4 className="text-base font-bold text-brand-dark">
+            <h4 className="text-base font-bold text-[#F7FAFF]">
               Delete {deleteConfirmBeneficiary?.name}?
             </h4>
-            <p className="text-xs text-brand-muted mt-1 max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs text-[#94B4DB] mt-1 max-w-sm mx-auto leading-relaxed">
               This beneficiary will be permanently removed. You will need to re-enter their details if you wish to transfer funds in the future.
             </p>
           </div>

@@ -67,8 +67,8 @@ export const registerUser = async (req, res) => {
         if (isEmailConfigured()) {
             sendEmail({
                 to: normalizedEmail,
-                subject: "Verify your SecureBank account",
-                text: `Welcome to SecureBank! Your email verification token is: ${verificationToken}`,
+                subject: "Verify your CoinCraft account",
+                text: `Welcome to CoinCraft! Your email verification token is: ${verificationToken}`,
             }).catch((err) => console.error("Email send error:", err.message));
         }
 
@@ -321,7 +321,7 @@ export const resendVerification = async (req, res) => {
         if (isEmailConfigured()) {
             sendEmail({
                 to: normalizedEmail,
-                subject: "SecureBank Email Verification",
+                subject: "CoinCraft Email Verification",
                 text: `Your email verification token is: ${verificationToken}`,
             }).catch((err) => console.error("Email send error:", err.message));
         }
@@ -581,13 +581,12 @@ export const forgotPassword = async (req, res) => {
         }
 
         const normalizedEmail = email.toLowerCase().trim();
-        const user = await User.findOne({ email: normalizedEmail });
+        const user = await User.findOne({ email: normalizedEmail }).select("+resetPasswordToken +resetPasswordExpires");
 
-        // Anti-enumeration: Return same success message whether user exists or not
         if (!user) {
-            return res.status(200).json({
-                success: true,
-                message: "If your email is registered, a password reset token has been sent.",
+            return res.status(404).json({
+                success: false,
+                message: `No account registered with email '${normalizedEmail}'. Please check the spelling or create an account.`,
             });
         }
 
@@ -601,17 +600,25 @@ export const forgotPassword = async (req, res) => {
         user.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000);
         await user.save();
 
-        const clientUrl = process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0].trim() : "http://localhost:5173";
+        const requestOrigin = req.headers.origin ? req.headers.origin.replace(/\/$/, "") : "";
+        const isTrustedOrigin =
+            requestOrigin &&
+            (/^https:\/\/.*\.vercel\.app$/.test(requestOrigin) ||
+                /^http:\/\/localhost:\d+$/.test(requestOrigin));
+        const fallbackClientUrl = process.env.CLIENT_URL
+            ? process.env.CLIENT_URL.split(",")[0].trim().replace(/\/$/, "")
+            : "https://secure-bank-drab.vercel.app";
+        const clientUrl = isTrustedOrigin ? requestOrigin : fallbackClientUrl;
         const resetLink = `${clientUrl}/reset-password?token=${encodeURIComponent(resetToken)}`;
 
         if (isEmailConfigured()) {
             sendEmail({
                 to: normalizedEmail,
-                subject: "SecureBank Password Reset Request",
-                text: `You requested a password reset for your SecureBank account.\n\nClick the link below to set a new password:\n${resetLink}\n\nThis link expires in 15 minutes.\nIf you did not request this, please ignore this email.`,
+                subject: "CoinCraft Password Reset Request",
+                text: `You requested a password reset for your CoinCraft account.\n\nClick the link below to set a new password:\n${resetLink}\n\nThis link expires in 15 minutes.\nIf you did not request this, please ignore this email.`,
                 html: `
                     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px;">
-                        <h2 style="color: #0f172a; margin-bottom: 16px;">Reset Your SecureBank Password</h2>
+                        <h2 style="color: #0f172a; margin-bottom: 16px;">Reset Your CoinCraft Password</h2>
                         <p style="color: #475569; font-size: 15px; line-height: 1.5;">We received a request to reset your password. Click the button below to proceed:</p>
                         <div style="margin: 28px 0;">
                             <a href="${resetLink}" style="background-color: #0284c7; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Reset Password</a>
@@ -625,15 +632,16 @@ export const forgotPassword = async (req, res) => {
 
         return res.status(200).json({
             success: true,
-            message: "If your email is registered, a password reset link has been sent.",
+            message: "Password reset link generated and dispatched successfully.",
             resetToken,
             resetLink,
+            email: normalizedEmail,
         });
     } catch (error) {
         console.error("Forgot password error:", error.message);
         return res.status(500).json({
             success: false,
-            message: "Server error",
+            message: error.message || "Server error while processing password reset request",
         });
     }
 };
@@ -662,7 +670,7 @@ export const resetPassword = async (req, res) => {
         const user = await User.findOne({
             resetPasswordToken: resetToken,
             resetPasswordExpires: { $gt: new Date() },
-        });
+        }).select("+password +resetPasswordToken +resetPasswordExpires");
 
         if (!user) {
             return res.status(400).json({

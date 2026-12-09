@@ -127,29 +127,29 @@ export const TransactionsPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 border border-amber-500/30 mb-1">
-            <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-1">
+            <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
             Simulated Ledger • Non-Financial Demonstration
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-brand-dark tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#F7FAFF] tracking-tight">
             Transaction Activity
           </h2>
-          <p className="text-xs text-brand-muted mt-0.5">
+          <p className="text-xs text-[#94B4DB] mt-0.5">
             Audit logs and simulated debits/credits across your demo accounts.
           </p>
         </div>
 
         {/* Account Selector */}
         {accounts.length > 0 && (
-          <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-brand-border shadow-sm">
-            <CreditCard className="w-4 h-4 text-brand-blue" />
+          <div className="flex items-center gap-2 bg-[#0D274D] px-3 py-2 rounded-xl border border-[#1E4578] shadow-sm">
+            <CreditCard className="w-4 h-4 text-[#D62839]" />
             <select
               value={activeAccountId || ''}
               onChange={handleAccountChange}
-              className="text-xs font-semibold text-brand-dark bg-transparent focus:outline-none cursor-pointer"
+              className="text-xs font-semibold text-[#F7FAFF] bg-[#0D274D] focus:outline-none cursor-pointer"
             >
               {accounts.map((acc) => (
-                <option key={acc.id || acc._id} value={acc.id || acc._id}>
+                <option key={acc.id || acc._id} value={acc.id || acc._id} className="bg-[#081526] text-[#F7FAFF]">
                   {acc.accountType} — {maskAccountNumber(acc.accountNumber)} ({formatCurrency(acc.balance)})
                 </option>
               ))}
@@ -170,12 +170,12 @@ export const TransactionsPage = () => {
                   handleAiSearch();
                 }
               }}
-              className="flex-1 w-full flex items-center gap-2 bg-brand-bg px-3.5 py-2 rounded-xl border border-brand-border"
+              className="flex-1 w-full flex items-center gap-2 bg-[#081526] px-3.5 py-2 rounded-xl border border-[#1E4578]"
             >
               {isAiSearchMode ? (
                 <Sparkles className="w-4 h-4 text-[#D62839] flex-shrink-0 animate-pulse" />
               ) : (
-                <Search className="w-4 h-4 text-brand-muted flex-shrink-0" />
+                <Search className="w-4 h-4 text-[#94B4DB] flex-shrink-0" />
               )}
               <input
                 type="text"
@@ -186,13 +186,13 @@ export const TransactionsPage = () => {
                 }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full text-xs text-brand-dark bg-transparent focus:outline-none placeholder-brand-muted"
+                className="w-full text-xs text-[#F7FAFF] bg-transparent focus:outline-none placeholder-[#628CBF]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={isAiSearchMode ? handleClearAiSearch : () => setSearchQuery('')}
-                  className="text-xs text-brand-muted hover:text-brand-dark"
+                  className="text-xs text-[#94B4DB] hover:text-white"
                 >
                   Clear
                 </button>
@@ -221,7 +221,7 @@ export const TransactionsPage = () => {
               className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${
                 isAiSearchMode
                   ? 'bg-[#D62839]/15 border-[#D62839] text-[#D62839] shadow-sm'
-                  : 'bg-white border-brand-border text-brand-muted hover:text-brand-dark'
+                  : 'bg-[#081526] border-[#1E4578] text-[#94B4DB] hover:text-white'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export const TransactionsPage = () => {
                     setFilterType(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full md:w-44 py-2.5 px-3 rounded-xl border border-brand-border bg-white text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                  className="w-full md:w-44 py-2.5 px-3 rounded-xl border border-[#1E4578] bg-[#081526] text-xs font-medium text-[#F7FAFF] focus:outline-none focus:ring-1 focus:ring-[#D62839]"
                 >
                   <option value="">All Types</option>
                   <option value="DEPOSIT">Deposit</option>
@@ -252,7 +252,7 @@ export const TransactionsPage = () => {
                     setFilterStatus(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full md:w-40 py-2.5 px-3 rounded-xl border border-brand-border bg-white text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                  className="w-full md:w-40 py-2.5 px-3 rounded-xl border border-[#1E4578] bg-[#081526] text-xs font-medium text-[#F7FAFF] focus:outline-none focus:ring-1 focus:ring-[#D62839]"
                 >
                   <option value="">All Statuses</option>
                   <option value="COMPLETED">Completed</option>
@@ -265,9 +265,9 @@ export const TransactionsPage = () => {
 
           {/* AI Search Prompt Suggestions & Active Summary Banner */}
           {isAiSearchMode && (
-            <div className="space-y-2 pt-2 border-t border-brand-border/60">
-              <div className="flex items-center gap-2 overflow-x-auto text-[11px] text-brand-muted">
-                <span className="font-semibold text-brand-dark flex-shrink-0">Try queries:</span>
+            <div className="space-y-2 pt-2 border-t border-[#1E4578]">
+              <div className="flex items-center gap-2 overflow-x-auto text-[11px] text-[#94B4DB]">
+                <span className="font-semibold text-[#F7FAFF] flex-shrink-0">Try queries:</span>
                 {[
                   'Transfers above 2000',
                   'Failed transactions',
@@ -280,7 +280,7 @@ export const TransactionsPage = () => {
                     onClick={() => {
                       setSearchQuery(sample);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-brand-bg hover:bg-slate-200 border border-brand-border flex-shrink-0 text-brand-dark font-medium transition-colors"
+                    className="px-2.5 py-1 rounded-lg bg-[#081526] hover:bg-[#12325E] border border-[#1E4578] flex-shrink-0 text-[#F7FAFF] font-medium transition-colors"
                   >
                     "{sample}"
                   </button>
@@ -336,7 +336,7 @@ export const TransactionsPage = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-brand-bg/70 text-[11px] uppercase tracking-wider text-brand-muted border-b border-brand-border">
+                  <tr className="bg-[#081526]/70 text-[11px] uppercase tracking-wider text-[#94B4DB] border-b border-[#1E4578]">
                     <th className="py-3.5 px-5 font-semibold">Date & Time</th>
                     <th className="py-3.5 px-5 font-semibold">Transaction Details</th>
                     <th className="py-3.5 px-5 font-semibold">Type</th>
@@ -346,7 +346,7 @@ export const TransactionsPage = () => {
                     <th className="py-3.5 px-5 font-semibold text-center">View</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-brand-border text-xs">
+                <tbody className="divide-y divide-[#1E4578] text-xs">
                   {displayedTransactions.map((tx) => {
                     const isCredit =
                       tx.type === 'DEPOSIT' ||
@@ -356,33 +356,33 @@ export const TransactionsPage = () => {
                     return (
                       <tr
                         key={tx.id || tx._id || tx.transactionId}
-                        className="hover:bg-brand-light/30 transition-colors"
+                        className="hover:bg-[#12325E]/60 transition-colors"
                       >
-                        <td className="py-3.5 px-5 text-brand-muted whitespace-nowrap">
+                        <td className="py-3.5 px-5 text-[#94B4DB] whitespace-nowrap">
                           {formatDateTime(tx.createdAt)}
                         </td>
-                        <td className="py-3.5 px-5 font-semibold text-brand-dark max-w-xs truncate">
+                        <td className="py-3.5 px-5 font-semibold text-[#F7FAFF] max-w-xs truncate">
                           {tx.description || 'Banking Transaction'}
                           {tx.transactionId && (
-                            <span className="block text-[10px] text-brand-muted/80 font-mono mt-0.5">
+                            <span className="block text-[10px] text-[#94B4DB]/80 font-mono mt-0.5">
                               ID: {tx.transactionId}
                             </span>
                           )}
                         </td>
                         <td className="py-3.5 px-5">
-                          <span className="text-[11px] font-medium text-brand-muted">
+                          <span className="text-[11px] font-medium text-[#94B4DB]">
                             {tx.type?.replace('_', ' ')}
                           </span>
                         </td>
                         <td
                           className={`py-3.5 px-5 text-right font-bold whitespace-nowrap ${
-                            isCredit ? 'text-brand-success' : 'text-brand-accent'
+                            isCredit ? 'text-emerald-400' : 'text-[#D62839]'
                           }`}
                         >
                           {isCredit ? '+ CR ' : '- DR '}
                           {formatCurrency(tx.amount)}
                         </td>
-                        <td className="py-3.5 px-5 text-right font-mono font-medium text-brand-dark whitespace-nowrap">
+                        <td className="py-3.5 px-5 text-right font-mono font-medium text-[#F7FAFF] whitespace-nowrap">
                           {tx.balanceAfter !== undefined
                             ? formatCurrency(tx.balanceAfter)
                             : '—'}
@@ -405,7 +405,7 @@ export const TransactionsPage = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedTx(tx)}
-                            className="p-1 rounded-lg text-brand-muted hover:text-brand-blue hover:bg-brand-light transition-colors"
+                            className="p-1 rounded-lg text-[#94B4DB] hover:text-white hover:bg-[#12325E] transition-colors"
                             title="View Transaction Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -421,8 +421,8 @@ export const TransactionsPage = () => {
 
           {/* Pagination Controls */}
           {pagination && pagination.totalPages > 1 && (
-            <div className="px-5 py-3.5 border-t border-brand-border flex items-center justify-between bg-brand-bg/40 text-xs">
-              <span className="text-brand-muted">
+            <div className="px-5 py-3.5 border-t border-[#1E4578] flex items-center justify-between bg-[#081526]/40 text-xs">
+              <span className="text-[#94B4DB]">
                 Page {pagination.currentPage} of {pagination.totalPages} (
                 {pagination.totalTransactions} Total)
               </span>
@@ -464,13 +464,13 @@ export const TransactionsPage = () => {
       >
         {selectedTx && (
           <div className="space-y-4 text-xs">
-            <div className="p-4 rounded-xl bg-brand-light text-center border border-brand-border">
-              <span className="text-xs text-brand-muted block uppercase">Amount</span>
+            <div className="p-4 rounded-xl bg-[#081526] text-center border border-[#1E4578]">
+              <span className="text-xs text-[#94B4DB] block uppercase">Amount</span>
               <span
                 className={`text-2xl font-extrabold block mt-0.5 ${
                   selectedTx.type?.includes('DEPOSIT') || selectedTx.type?.includes('IN')
-                    ? 'text-brand-success'
-                    : 'text-brand-accent'
+                    ? 'text-emerald-400'
+                    : 'text-[#D62839]'
                 }`}
               >
                 {formatCurrency(selectedTx.amount)}
@@ -485,41 +485,41 @@ export const TransactionsPage = () => {
               </span>
             </div>
 
-            <div className="divide-y divide-brand-border bg-white rounded-xl border border-brand-border p-3.5 space-y-2">
+            <div className="divide-y divide-[#1E4578] bg-[#081526] rounded-xl border border-[#1E4578] p-3.5 space-y-2">
               <div className="flex justify-between py-1">
-                <span className="text-brand-muted">Transaction ID:</span>
-                <span className="font-mono font-semibold text-brand-dark">
+                <span className="text-[#94B4DB]">Transaction ID:</span>
+                <span className="font-mono font-semibold text-[#F7FAFF]">
                   {selectedTx.transactionId || selectedTx.id}
                 </span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-brand-muted">Type:</span>
-                <span className="font-semibold text-brand-dark">
+                <span className="text-[#94B4DB]">Type:</span>
+                <span className="font-semibold text-[#F7FAFF]">
                   {selectedTx.type?.replace('_', ' ')}
                 </span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-brand-muted">Description:</span>
-                <span className="font-semibold text-brand-dark">{selectedTx.description}</span>
+                <span className="text-[#94B4DB]">Description:</span>
+                <span className="font-semibold text-[#F7FAFF]">{selectedTx.description}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-brand-muted">Date & Time:</span>
-                <span className="font-semibold text-brand-dark">
+                <span className="text-[#94B4DB]">Date & Time:</span>
+                <span className="font-semibold text-[#F7FAFF]">
                   {formatDateTime(selectedTx.createdAt)}
                 </span>
               </div>
               {selectedTx.balanceBefore !== undefined && (
                 <div className="flex justify-between py-1">
-                  <span className="text-brand-muted">Balance Before:</span>
-                  <span className="font-mono text-brand-dark">
+                  <span className="text-[#94B4DB]">Balance Before:</span>
+                  <span className="font-mono text-[#F7FAFF]">
                     {formatCurrency(selectedTx.balanceBefore)}
                   </span>
                 </div>
               )}
               {selectedTx.balanceAfter !== undefined && (
                 <div className="flex justify-between py-1">
-                  <span className="text-brand-muted">Balance After:</span>
-                  <span className="font-mono font-bold text-brand-dark">
+                  <span className="text-[#94B4DB]">Balance After:</span>
+                  <span className="font-mono font-bold text-[#F7FAFF]">
                     {formatCurrency(selectedTx.balanceAfter)}
                   </span>
                 </div>

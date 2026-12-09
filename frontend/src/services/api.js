@@ -7,7 +7,7 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 30000,
+  timeout: 60000,
 });
 
 // Persistent token storage with cross-tab and refresh persistence (localStorage + fallback)
@@ -172,16 +172,27 @@ api.interceptors.response.use(
 
 // Helper for extracting consistent error message
 export const getErrorMessage = (error) => {
+  if (error.code === 'ECONNABORTED' || error.message?.toLowerCase().includes('timeout')) {
+    return 'The server took too long to respond. The free cloud server may be waking up from idle sleep (takes ~45s on cold start) — please wait a few seconds and try again.';
+  }
   if (error.response?.data?.message) {
     return error.response.data.message;
   }
   if (error.response?.data?.errors && Array.isArray(error.response.data.errors)) {
     return error.response.data.errors.join(', ');
   }
+  if (error.message === 'Network Error' || !error.response) {
+    return 'Unable to connect to the backend server. Please verify your internet connection or ensure the backend server is running.';
+  }
   if (error.message) {
     return error.message;
   }
   return 'An unexpected error occurred. Please try again.';
+};
+
+// Helper to silently wake up cloud backend (e.g. Render free tier cold-start)
+export const wakeUpServer = () => {
+  api.get('/health', { timeout: 60000 }).catch(() => {});
 };
 
 export default api;

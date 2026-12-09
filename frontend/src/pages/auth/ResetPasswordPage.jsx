@@ -74,156 +74,158 @@ export const ResetPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-brand-bg select-none">
+    <div className="min-h-screen flex flex-col bg-[#081526] select-none">
       <DemoBanner />
       <div className="flex-1 flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-panel border border-brand-border p-6 sm:p-10">
+        <div className="w-full max-w-md bg-[#0D274D] rounded-2xl shadow-panel border border-[#1E4578] p-6 sm:p-10 text-[#F7FAFF]">
           <div className="text-center mb-6">
-            <div className="inline-block mb-3">
-              <Logo size="default" />
+            <Link to="/" className="inline-block mb-3">
+              <Logo variant="light" size="default" />
+            </Link>
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-2">
+                <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                Demo Simulation Flow
+              </div>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 border border-amber-500/30 mb-2">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-              Demo Simulation Flow
-            </div>
-            <h2 className="text-2xl font-bold text-brand-dark">Set Demo Password</h2>
-            <p className="text-xs text-brand-muted mt-1">
+            <h2 className="text-2xl font-bold text-[#F7FAFF]">Set Demo Password</h2>
+            <p className="text-xs text-[#94B4DB] mt-1">
               Choose a mock password for this demo banking account.
             </p>
           </div>
 
-        {isSuccess ? (
-          <div className="text-center py-4">
-            <div className="w-16 h-16 rounded-full bg-green-50 text-brand-success flex items-center justify-center mx-auto mb-4 border border-green-200">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
-            <h3 className="text-xl font-bold text-brand-dark mb-2">Password Reset Successful</h3>
-            <p className="text-xs text-brand-muted mb-6">
-              Your password has been updated. You can now sign in using your new password.
-            </p>
-            <Button
-              variant="primary"
-              size="lg"
-              className="w-full"
-              onClick={() => navigate('/login')}
-              icon={ArrowRight}
-              iconPosition="right"
-            >
-              Go to Sign In
-            </Button>
-          </div>
-        ) : (
-          <>
-            {/* Token status indicator */}
-            {resetToken && !showTokenInput && (
-              <div className="mb-5 p-3 rounded-xl bg-green-50 border border-green-200 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-brand-success flex-shrink-0" />
-                <span className="text-xs text-green-800 font-medium">
-                  Reset token verified — enter your new password below
-                </span>
+          {isSuccess ? (
+            <div className="text-center py-4">
+              <div className="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">
+                <CheckCircle2 className="w-8 h-8" />
               </div>
-            )}
-
-            {/* Educational Simulation Warning */}
-            <div className="mb-5 p-3 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-bold text-amber-950">Educational Environment Notice</p>
-                <p className="text-amber-800 leading-snug">
-                  Never use passwords from your real personal, banking, or corporate accounts. Use a dummy test password.
-                </p>
-              </div>
-            </div>
-
-            {error && (
-              <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-brand-accent/20 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-brand-accent flex-shrink-0 mt-0.5" />
-                <span className="text-xs text-brand-accent font-medium">{error}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Only show token input if no token in URL or user explicitly requests it */}
-              {showTokenInput && (
-                <Input
-                  label="Reset Token"
-                  placeholder="Paste your reset token from email"
-                  value={resetToken}
-                  onChange={(e) => {
-                    setResetToken(e.target.value);
-                    setError('');
-                  }}
-                  icon={KeyRound}
-                  helperText="Check your email for the password reset token"
-                  required
-                />
-              )}
-
-              <Input
-                label="New Password"
-                type="password"
-                placeholder="Minimum 8 characters"
-                value={newPassword}
-                onChange={(e) => {
-                  setNewPassword(e.target.value);
-                  setError('');
-                }}
-                icon={Lock}
-                helperText="Use a mix of letters, numbers, and symbols"
-                required
-              />
-
-              <Input
-                label="Confirm New Password"
-                type="password"
-                placeholder="Re-enter your new password"
-                value={confirmPassword}
-                onChange={(e) => {
-                  setConfirmPassword(e.target.value);
-                  setError('');
-                }}
-                icon={Lock}
-                required
-              />
-
+              <h3 className="text-xl font-bold text-[#F7FAFF] mb-2">Password Reset Successful</h3>
+              <p className="text-xs text-[#94B4DB] mb-6">
+                Your password has been updated. You can now sign in using your new password.
+              </p>
               <Button
-                type="submit"
                 variant="primary"
                 size="lg"
                 className="w-full"
-                isLoading={isLoading}
+                onClick={() => navigate('/login')}
+                icon={ArrowRight}
+                iconPosition="right"
               >
-                Update Password & Secure Account
+                Go to Sign In
               </Button>
-            </form>
-
-            {/* Link to manually enter token if navigated without one */}
-            {!showTokenInput && (
-              <div className="mt-4 text-center">
-                <button
-                  type="button"
-                  onClick={() => setShowTokenInput(true)}
-                  className="text-[11px] text-brand-muted hover:text-brand-blue hover:underline"
-                >
-                  Enter a different reset token
-                </button>
-              </div>
-            )}
-
-            <div className="mt-6 pt-5 border-t border-brand-border flex items-center justify-between">
-              <Link
-                to="/forgot-password"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue hover:underline"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" /> Request New Token
-              </Link>
-              <Link to="/login" className="text-xs font-bold text-brand-blue hover:underline">
-                Back to Sign In
-              </Link>
             </div>
-          </>
-        )}
-      </div>
+          ) : (
+            <>
+              {/* Token status indicator */}
+              {resetToken && !showTokenInput && (
+                <div className="mb-5 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <span className="text-xs text-emerald-200 font-medium">
+                    Reset token verified — enter your new password below
+                  </span>
+                </div>
+              )}
+
+              {/* Educational Simulation Warning */}
+              <div className="mb-5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 flex items-start gap-2.5">
+                <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-amber-100">Educational Environment Notice</p>
+                  <p className="text-amber-200/90 leading-snug">
+                    Never use passwords from your real personal, banking, or corporate accounts. Use a dummy test password.
+                  </p>
+                </div>
+              </div>
+
+              {error && (
+                <div className="mb-5 p-3.5 rounded-xl bg-[#D62839]/15 border border-[#D62839]/40 flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#D62839] flex-shrink-0 mt-0.5" />
+                  <span className="text-xs text-rose-200 font-medium">{error}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Only show token input if no token in URL or user explicitly requests it */}
+                {showTokenInput && (
+                  <Input
+                    label="Reset Token"
+                    placeholder="Paste your reset token from email"
+                    value={resetToken}
+                    onChange={(e) => {
+                      setResetToken(e.target.value);
+                      setError('');
+                    }}
+                    icon={KeyRound}
+                    helperText="Check your email for the password reset token"
+                    required
+                  />
+                )}
+
+                <Input
+                  label="New Password"
+                  type="password"
+                  placeholder="Minimum 8 characters"
+                  value={newPassword}
+                  onChange={(e) => {
+                    setNewPassword(e.target.value);
+                    setError('');
+                  }}
+                  icon={Lock}
+                  helperText="Use a mix of letters, numbers, and symbols"
+                  required
+                />
+
+                <Input
+                  label="Confirm New Password"
+                  type="password"
+                  placeholder="Re-enter your new password"
+                  value={confirmPassword}
+                  onChange={(e) => {
+                    setConfirmPassword(e.target.value);
+                    setError('');
+                  }}
+                  icon={Lock}
+                  required
+                />
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  className="w-full"
+                  isLoading={isLoading}
+                >
+                  Update Password & Secure Account
+                </Button>
+              </form>
+
+              {/* Link to manually enter token if navigated without one */}
+              {!showTokenInput && (
+                <div className="mt-4 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowTokenInput(true)}
+                    className="text-[11px] text-[#94B4DB] hover:text-white hover:underline"
+                  >
+                    Enter a different reset token
+                  </button>
+                </div>
+              )}
+
+              <div className="mt-6 pt-5 border-t border-[#1E4578] flex items-center justify-between">
+                <Link
+                  to="/forgot-password"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#94B4DB] hover:text-white hover:underline"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" /> Request New Token
+                </Link>
+                <Link to="/login" className="text-xs font-bold text-[#D62839] hover:text-white hover:underline">
+                  Back to Sign In
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

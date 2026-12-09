@@ -164,24 +164,24 @@ export const StatementsPage = () => {
       {/* Top Header & Account Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-brand-dark tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#F7FAFF] tracking-tight">
             Account Statements
           </h2>
-          <p className="text-xs text-brand-muted mt-0.5">
+          <p className="text-xs text-[#94B4DB] mt-0.5">
             Download verified account statements or email digital copies.
           </p>
         </div>
 
         {accounts.length > 0 && (
-          <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-brand-border shadow-sm">
-            <CreditCard className="w-4 h-4 text-brand-blue" />
+          <div className="flex items-center gap-2 bg-[#0D274D] px-3 py-2 rounded-xl border border-[#1E4578] shadow-sm">
+            <CreditCard className="w-4 h-4 text-[#D62839]" />
             <select
               value={activeAccountId || ''}
               onChange={handleAccountChange}
-              className="text-xs font-semibold text-brand-dark bg-transparent focus:outline-none cursor-pointer"
+              className="text-xs font-semibold text-[#F7FAFF] bg-[#0D274D] focus:outline-none cursor-pointer"
             >
               {accounts.map((acc) => (
-                <option key={acc.id || acc._id} value={acc.id || acc._id}>
+                <option key={acc.id || acc._id} value={acc.id || acc._id} className="bg-[#081526] text-[#F7FAFF]">
                   {acc.accountType} — {maskAccountNumber(acc.accountNumber)} ({formatCurrency(acc.balance)})
                 </option>
               ))}
@@ -193,53 +193,53 @@ export const StatementsPage = () => {
       {/* Summary Stat Cards */}
       {summary && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="p-4 bg-white">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted block">
+          <Card className="p-4">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94B4DB] block">
               Total Deposits (CR)
             </span>
-            <div className="text-xl font-extrabold text-brand-success mt-1">
+            <div className="text-xl font-extrabold text-emerald-400 mt-1">
               +{formatCurrency(summary.totalCredits || 0)}
             </div>
-            <span className="text-[10px] text-brand-muted mt-1 block">
+            <span className="text-[10px] text-[#94B4DB] mt-1 block">
               {summary.creditCount || 0} Inward credits
             </span>
           </Card>
 
-          <Card className="p-4 bg-white">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted block">
+          <Card className="p-4">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94B4DB] block">
               Total Withdrawals (DR)
             </span>
-            <div className="text-xl font-extrabold text-brand-accent mt-1">
+            <div className="text-xl font-extrabold text-[#D62839] mt-1">
               -{formatCurrency(summary.totalDebits || 0)}
             </div>
-            <span className="text-[10px] text-brand-muted mt-1 block">
+            <span className="text-[10px] text-[#94B4DB] mt-1 block">
               {summary.debitCount || 0} Outward debits
             </span>
           </Card>
 
-          <Card className="p-4 bg-white">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted block">
+          <Card className="p-4">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94B4DB] block">
               Net Cash Flow
             </span>
             <div
               className={`text-xl font-extrabold mt-1 ${
-                (summary.netCashFlow || 0) >= 0 ? 'text-brand-blue' : 'text-brand-accent'
+                (summary.netCashFlow || 0) >= 0 ? 'text-emerald-400' : 'text-[#D62839]'
               }`}
             >
               {(summary.netCashFlow || 0) >= 0 ? '+' : ''}
               {formatCurrency(summary.netCashFlow || 0)}
             </div>
-            <span className="text-[10px] text-brand-muted mt-1 block">During period</span>
+            <span className="text-[10px] text-[#94B4DB] mt-1 block">During period</span>
           </Card>
 
-          <Card className="p-4 bg-brand-light/60 border-brand-blue/30">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-dark block">
+          <Card className="p-4 bg-[#12325E] border-[#D62839]/40">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F7FAFF] block">
               Closing Balance
             </span>
-            <div className="text-xl font-extrabold text-brand-dark mt-1">
+            <div className="text-xl font-extrabold text-[#F7FAFF] mt-1">
               {formatCurrency(summary.closingBalance || activeAccount?.balance || 0)}
             </div>
-            <span className="text-[10px] text-brand-blue font-semibold mt-1 block">
+            <span className="text-[10px] text-emerald-400 font-semibold mt-1 block">
               Verified Ledger
             </span>
           </Card>
@@ -247,16 +247,16 @@ export const StatementsPage = () => {
       )}
 
       {/* Action Toolbar: CSV / PDF / Email */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-white rounded-xl border border-brand-border shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#0D274D] rounded-xl border border-[#1E4578] shadow-sm">
         {/* Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-brand-bg rounded-lg border border-brand-border">
+        <div className="flex items-center gap-1.5 p-1 bg-[#081526] rounded-lg border border-[#1E4578]">
           <button
             type="button"
             onClick={() => setActiveTab('full')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
               activeTab === 'full'
-                ? 'bg-white text-brand-blue shadow-sm'
-                : 'text-brand-muted hover:text-brand-dark'
+                ? 'bg-[#D62839] text-white shadow-sm'
+                : 'text-[#94B4DB] hover:text-white'
             }`}
           >
             Full Statement
@@ -266,8 +266,8 @@ export const StatementsPage = () => {
             onClick={() => setActiveTab('mini')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
               activeTab === 'mini'
-                ? 'bg-white text-brand-blue shadow-sm'
-                : 'text-brand-muted hover:text-brand-dark'
+                ? 'bg-[#D62839] text-white shadow-sm'
+                : 'text-[#94B4DB] hover:text-white'
             }`}
           >
             Mini Statement (Latest 5)
@@ -340,7 +340,7 @@ export const StatementsPage = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-brand-bg/70 text-[11px] uppercase tracking-wider text-brand-muted border-b border-brand-border">
+                  <tr className="bg-[#081526]/70 text-[11px] uppercase tracking-wider text-[#94B4DB] border-b border-[#1E4578]">
                     <th className="py-3 px-5 font-semibold">Value Date</th>
                     <th className="py-3 px-5 font-semibold">Transaction Particulars</th>
                     <th className="py-3 px-5 font-semibold">Type</th>
@@ -349,7 +349,7 @@ export const StatementsPage = () => {
                     <th className="py-3 px-5 font-semibold text-right">Closing Balance</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-brand-border text-xs">
+                <tbody className="divide-y divide-[#1E4578] text-xs">
                   {transactionsToDisplay.map((tx) => {
                     const isCredit =
                       tx.type === 'DEPOSIT' ||
@@ -359,24 +359,24 @@ export const StatementsPage = () => {
                     return (
                       <tr
                         key={tx.id || tx._id || tx.transactionId}
-                        className="hover:bg-brand-light/30 transition-colors"
+                        className="hover:bg-[#12325E]/60 transition-colors"
                       >
-                        <td className="py-3.5 px-5 text-brand-muted whitespace-nowrap">
+                        <td className="py-3.5 px-5 text-[#94B4DB] whitespace-nowrap">
                           {formatDateOnly(tx.createdAt)}
                         </td>
-                        <td className="py-3.5 px-5 font-semibold text-brand-dark max-w-sm truncate">
+                        <td className="py-3.5 px-5 font-semibold text-[#F7FAFF] max-w-sm truncate">
                           {tx.description || 'Transaction'}
                         </td>
-                        <td className="py-3.5 px-5 text-brand-muted text-[11px]">
+                        <td className="py-3.5 px-5 text-[#94B4DB] text-[11px]">
                           {tx.type?.replace('_', ' ')}
                         </td>
-                        <td className="py-3.5 px-5 text-right font-semibold text-brand-accent whitespace-nowrap">
+                        <td className="py-3.5 px-5 text-right font-semibold text-[#D62839] whitespace-nowrap">
                           {!isCredit ? formatCurrency(tx.amount) : '—'}
                         </td>
-                        <td className="py-3.5 px-5 text-right font-semibold text-brand-success whitespace-nowrap">
+                        <td className="py-3.5 px-5 text-right font-semibold text-emerald-400 whitespace-nowrap">
                           {isCredit ? formatCurrency(tx.amount) : '—'}
                         </td>
-                        <td className="py-3.5 px-5 text-right font-mono font-bold text-brand-dark whitespace-nowrap">
+                        <td className="py-3.5 px-5 text-right font-mono font-bold text-[#F7FAFF] whitespace-nowrap">
                           {tx.balanceAfter !== undefined ? formatCurrency(tx.balanceAfter) : '—'}
                         </td>
                       </tr>
@@ -403,7 +403,7 @@ export const StatementsPage = () => {
             value={recipientEmail}
             onChange={(e) => setRecipientEmail(e.target.value)}
             icon={Mail}
-            helperText="The statement will be dispatched via SecureBank Nodemailer SMTP"
+            helperText="The statement will be dispatched via CoinCraft Nodemailer SMTP"
             required
           />
 

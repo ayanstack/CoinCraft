@@ -16,34 +16,34 @@ const ToastItem = ({ toast }) => {
   }, [toast, dispatch]);
 
   const icons = {
-    success: <CheckCircle2 className="w-5 h-5 text-brand-success flex-shrink-0" />,
-    error: <AlertCircle className="w-5 h-5 text-brand-accent flex-shrink-0" />,
-    warning: <AlertTriangle className="w-5 h-5 text-[#F59E0B] flex-shrink-0" />,
-    info: <Info className="w-5 h-5 text-brand-blue flex-shrink-0" />,
+    success: <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />,
+    error: <AlertCircle className="w-5 h-5 text-[#D62839] flex-shrink-0" />,
+    warning: <AlertTriangle className="w-5 h-5 text-amber-400 flex-shrink-0" />,
+    info: <Info className="w-5 h-5 text-blue-400 flex-shrink-0" />,
   };
 
   const borders = {
-    success: 'border-l-4 border-l-brand-success',
-    error: 'border-l-4 border-l-brand-accent',
-    warning: 'border-l-4 border-l-[#F59E0B]',
-    info: 'border-l-4 border-l-brand-blue',
+    success: 'border-l-4 border-l-emerald-500',
+    error: 'border-l-4 border-l-[#D62839]',
+    warning: 'border-l-4 border-l-amber-500',
+    info: 'border-l-4 border-l-blue-500',
   };
 
   return (
     <div
-      className={`pointer-events-auto flex items-start gap-3 w-full max-w-sm rounded-xl bg-white p-4 shadow-xl border border-brand-border ${
+      className={`pointer-events-auto flex items-start gap-3 w-full max-w-sm rounded-xl bg-[#0D274D] p-4 shadow-2xl border border-[#1E4578] ${
         borders[toast.type] || borders.info
       } animate-slide-in transition-all`}
       role="alert"
     >
       {icons[toast.type] || icons.info}
       <div className="flex-1 min-w-0">
-        {toast.title && <h4 className="text-sm font-bold text-brand-dark leading-tight">{toast.title}</h4>}
-        {toast.message && <p className="text-xs text-brand-muted mt-0.5 leading-relaxed break-words">{toast.message}</p>}
+        {toast.title && <h4 className="text-sm font-bold text-[#F7FAFF] leading-tight">{toast.title}</h4>}
+        {toast.message && <p className="text-xs text-[#94B4DB] mt-0.5 leading-relaxed break-words">{toast.message}</p>}
       </div>
       <button
         onClick={() => dispatch(removeToast(toast.id))}
-        className="text-brand-muted hover:text-brand-dark p-1 rounded-md transition-colors"
+        className="text-[#94B4DB] hover:text-[#F7FAFF] p-1 rounded-md transition-colors"
         aria-label="Dismiss toast"
       >
         <X className="w-4 h-4" />

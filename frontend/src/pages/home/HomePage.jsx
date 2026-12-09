@@ -30,20 +30,20 @@ export const HomePage = () => {
 
   const faqs = [
     {
-      q: 'How do I open an account with SecureBank?',
+      q: 'How do I open an account with CoinCraft?',
       a: 'Opening an account takes less than 2 minutes. Click on "Open Account", provide your basic legal name, email, phone number, and choose your password. Once registered, verify your email with the provided token to immediately activate full banking privileges.',
     },
     {
-      q: 'How does SecureBank protect my transactions?',
+      q: 'How does CoinCraft protect my transactions?',
       a: 'All money transfers require a dedicated 4-digit Transaction PIN hashed with bcrypt. Each transfer is validated on the server with atomicity, idempotency key guarantees against double debits, and verified balance deduction before crediting the beneficiary.',
     },
     {
       q: 'What types of bank accounts are supported?',
-      a: 'SecureBank supports primary Savings Accounts with high liquidity, Current Accounts for commercial transactions, and Fixed Deposit accounts. You can also freeze or unfreeze your accounts instantly from your dashboard.',
+      a: 'CoinCraft supports primary Savings Accounts with high liquidity, Current Accounts for commercial transactions, and Fixed Deposit accounts. You can also freeze or unfreeze your accounts instantly from your dashboard.',
     },
     {
       q: 'Can I download official account statements?',
-      a: 'Yes. SecureBank generates instant cryptographic statements for any custom date range. You can download statements in CSV format or formatted PDF, or request the server to deliver them directly to your verified email.',
+      a: 'Yes. CoinCraft generates instant cryptographic statements for any custom date range. You can download statements in CSV format or formatted PDF, or request the server to deliver them directly to your verified email.',
     },
     {
       q: 'What if I forget my password or PIN?',
@@ -52,11 +52,11 @@ export const HomePage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-dark flex flex-col font-sans">
+    <div className="min-h-screen bg-[#081526] text-[#F7FAFF] flex flex-col font-sans">
       <PublicNavbar />
 
-      {/* Hero Section — High impact HDFC-style banking banner with quick action card */}
-      <section className="relative bg-gradient-to-br from-[#002b59] via-[#003b7a] to-[#001f3f] text-white overflow-hidden py-16 lg:py-24 border-b border-[#002042]">
+      {/* Hero Section — High impact banking banner with quick action card */}
+      <section className="relative bg-gradient-to-br from-[#081526] via-[#0B1F3A] to-[#0D274D] text-white overflow-hidden py-16 lg:py-24 border-b border-[#1E4578]">
         {/* Subtle decorative background grids */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
 
@@ -85,16 +85,16 @@ export const HomePage = () => {
                 {isAuthenticated ? (
                   <Link
                     to="/dashboard"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white text-brand-dark hover:bg-brand-light font-bold text-base transition-all duration-150 shadow-lg"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#D62839] text-white hover:bg-[#BA1E2E] font-bold text-base transition-all duration-150 shadow-glow-red"
                   >
                     <span>Go to My Dashboard ({user?.firstName})</span>
-                    <ArrowRight className="w-5 h-5 text-brand-blue" />
+                    <ArrowRight className="w-5 h-5 text-white" />
                   </Link>
                 ) : (
                   <>
                     <Link
                       to="/register"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-[#0759af] text-white font-bold text-base transition-all duration-150 shadow-lg border border-blue-400/30"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#D62839] hover:bg-[#BA1E2E] text-white font-bold text-base transition-all duration-150 shadow-glow-red"
                     >
                       <span>Open Demo Account</span>
                       <ArrowRight className="w-5 h-5" />
@@ -206,7 +206,7 @@ export const HomePage = () => {
                 {/* Footer Advisory */}
                 <div className="pt-4 border-t border-brand-border flex items-center gap-2 text-[11px] text-amber-300/90">
                   <ShieldCheck className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                  <span>Educational Simulation Notice: SecureBank is a portfolio project. Never submit real banking credentials, passwords, or PINs.</span>
+                  <span>Educational Simulation Notice: CoinCraft is a portfolio project. Never submit real banking credentials, passwords, or PINs.</span>
                 </div>
               </div>
             </div>
@@ -283,42 +283,42 @@ export const HomePage = () => {
       </section>
 
       {/* Security & Customer Protection Section */}
-      <section className="py-16 bg-[#F5F8FC]">
+      <section className="py-16 bg-[#0B1F3A] border-b border-[#1E4578]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: Graphic Security Matrix */}
             <div className="space-y-4">
-              <div className="p-6 rounded-2xl bg-white border border-brand-border shadow-sm flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-brand-dark text-white flex-shrink-0">
-                  <KeyRound className="w-6 h-6 text-brand-blue" />
+              <div className="p-6 rounded-2xl bg-[#0D274D] border border-[#1E4578] shadow-card flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-[#12325E] text-[#D62839] flex-shrink-0 border border-[#1E4578]">
+                  <KeyRound className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-brand-dark">Transaction PIN Authorization</h4>
-                  <p className="text-xs text-brand-muted mt-1 leading-relaxed">
+                  <h4 className="font-bold text-base text-[#F7FAFF]">Transaction PIN Authorization</h4>
+                  <p className="text-xs text-[#94B4DB] mt-1 leading-relaxed">
                     Every outgoing transfer is protected by a dedicated cryptographic PIN separate from your login password, ensuring double security.
                   </p>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white border border-brand-border shadow-sm flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-brand-dark text-white flex-shrink-0">
-                  <Bell className="w-6 h-6 text-brand-success" />
+              <div className="p-6 rounded-2xl bg-[#0D274D] border border-[#1E4578] shadow-card flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-[#12325E] text-emerald-400 flex-shrink-0 border border-[#1E4578]">
+                  <Bell className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-brand-dark">Real-Time Socket Gateway Notifications</h4>
-                  <p className="text-xs text-brand-muted mt-1 leading-relaxed">
+                  <h4 className="font-bold text-base text-[#F7FAFF]">Real-Time Socket Gateway Notifications</h4>
+                  <p className="text-xs text-[#94B4DB] mt-1 leading-relaxed">
                     Instant alerts pushed through real-time Socket.IO gateways the exact millisecond any deposit, withdrawal, or transfer occurs.
                   </p>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white border border-brand-border shadow-sm flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-brand-dark text-white flex-shrink-0">
-                  <ShieldAlert className="w-6 h-6 text-brand-accent" />
+              <div className="p-6 rounded-2xl bg-[#0D274D] border border-[#1E4578] shadow-card flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-[#12325E] text-amber-400 flex-shrink-0 border border-[#1E4578]">
+                  <ShieldAlert className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-brand-dark">Session Protection & Revocation</h4>
-                  <p className="text-xs text-brand-muted mt-1 leading-relaxed">
+                  <h4 className="font-bold text-base text-[#F7FAFF]">Session Protection & Revocation</h4>
+                  <p className="text-xs text-[#94B4DB] mt-1 leading-relaxed">
                     Monitor all active logins and terminate unrecognized devices remotely from your security dashboard at any time.
                   </p>
                 </div>
@@ -327,34 +327,34 @@ export const HomePage = () => {
 
             {/* Right: Security Narrative */}
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D62839]/15 border border-[#D62839]/30 text-[#D62839] text-xs font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4" /> Enterprise Security
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight leading-snug">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F7FAFF] tracking-tight leading-snug">
                 Your Money is Guarded by Bank-Grade Protections
               </h2>
 
-              <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
-                SecureBank combines strict data validation, JWT session rotation, rate-limited endpoints, and multi-tier database isolation to provide financial safety without compromising convenience.
+              <p className="text-sm sm:text-base text-[#94B4DB] leading-relaxed">
+                CoinCraft combines strict data validation, JWT session rotation, rate-limited endpoints, and multi-tier database isolation to provide financial safety without compromising convenience.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-white border border-brand-border">
-                  <span className="block text-2xl font-black text-brand-dark">100%</span>
-                  <span className="text-xs text-brand-muted">Idempotent Transfer Guarantee</span>
+                <div className="p-4 rounded-xl bg-[#0D274D] border border-[#1E4578]">
+                  <span className="block text-2xl font-black text-[#F7FAFF]">100%</span>
+                  <span className="text-xs text-[#94B4DB]">Idempotent Transfer Guarantee</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-brand-border">
-                  <span className="block text-2xl font-black text-brand-dark">0-Delay</span>
-                  <span className="text-xs text-brand-muted">Instant Beneficiary Activation</span>
+                <div className="p-4 rounded-xl bg-[#0D274D] border border-[#1E4578]">
+                  <span className="block text-2xl font-black text-[#F7FAFF]">0-Delay</span>
+                  <span className="text-xs text-[#94B4DB]">Instant Beneficiary Activation</span>
                 </div>
               </div>
 
               <div className="pt-2">
                 <Link
                   to="/security"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-dark transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#D62839] hover:text-white transition-colors"
                 >
                   <span>Explore Security Architecture & Phishing Guidelines</span>
                   <ArrowRight className="w-4 h-4" />
@@ -366,43 +366,43 @@ export const HomePage = () => {
       </section>
 
       {/* 3-Step Digital Onboarding */}
-      <section className="py-16 bg-white border-t border-brand-border">
+      <section className="py-16 bg-[#081526] border-b border-[#1E4578]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-xs font-bold text-brand-blue tracking-wider uppercase">Simple Onboarding</h2>
-            <p className="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1">Get Started with SecureBank in 3 Steps</p>
+            <h2 className="text-xs font-bold text-[#D62839] tracking-wider uppercase">Simple Onboarding</h2>
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#F7FAFF] mt-1">Get Started with CoinCraft in 3 Steps</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {/* Step 1 */}
-            <div className="relative p-6 rounded-2xl bg-brand-bg border border-brand-border text-center">
-              <div className="w-12 h-12 rounded-full bg-brand-dark text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <div className="relative p-6 rounded-2xl bg-[#0D274D] border border-[#1E4578] text-center shadow-card">
+              <div className="w-12 h-12 rounded-full bg-[#D62839] text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-glow-red">
                 1
               </div>
-              <h3 className="font-bold text-lg text-brand-dark mb-2">Create Demo Profile</h3>
-              <p className="text-xs text-brand-muted leading-relaxed">
+              <h3 className="font-bold text-lg text-[#F7FAFF] mb-2">Create Demo Profile</h3>
+              <p className="text-xs text-[#94B4DB] leading-relaxed">
                 Provide test mock details and a dummy password in less than 2 minutes without sharing real sensitive data.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="relative p-6 rounded-2xl bg-brand-bg border border-brand-border text-center">
-              <div className="w-12 h-12 rounded-full bg-brand-blue text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <div className="relative p-6 rounded-2xl bg-[#0D274D] border border-[#1E4578] text-center shadow-card">
+              <div className="w-12 h-12 rounded-full bg-[#1E4578] text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-sm border border-[#628CBF]/30">
                 2
               </div>
-              <h3 className="font-bold text-lg text-brand-dark mb-2">Verify Demo Token</h3>
-              <p className="text-xs text-brand-muted leading-relaxed">
+              <h3 className="font-bold text-lg text-[#F7FAFF] mb-2">Verify Demo Token</h3>
+              <p className="text-xs text-[#94B4DB] leading-relaxed">
                 Use the simulated activation token to verify your ownership and unlock interactive simulation access.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="relative p-6 rounded-2xl bg-brand-bg border border-brand-border text-center">
-              <div className="w-12 h-12 rounded-full bg-brand-success text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <div className="relative p-6 rounded-2xl bg-[#0D274D] border border-[#1E4578] text-center shadow-card">
+              <div className="w-12 h-12 rounded-full bg-emerald-600 text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
                 3
               </div>
-              <h3 className="font-bold text-lg text-brand-dark mb-2">Setup Demo PIN & Transact</h3>
-              <p className="text-xs text-brand-muted leading-relaxed">
+              <h3 className="font-bold text-lg text-[#F7FAFF] mb-2">Setup Demo PIN & Transact</h3>
+              <p className="text-xs text-[#94B4DB] leading-relaxed">
                 Configure a mock 4-digit PIN (e.g., 1234), deposit simulated funds, and test instant transfers.
               </p>
             </div>
@@ -411,7 +411,7 @@ export const HomePage = () => {
           <div className="mt-10 text-center">
             <Link
               to={isAuthenticated ? "/dashboard" : "/register"}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-dark hover:bg-brand-blue text-white font-bold text-sm transition-colors shadow-md"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#D62839] hover:bg-[#BA1E2E] text-white font-bold text-sm transition-colors shadow-glow-red"
             >
               <span>{isAuthenticated ? "Go to My Dashboard" : "Begin Demo Registration"}</span>
               <ArrowRight className="w-4 h-4" />
@@ -421,11 +421,11 @@ export const HomePage = () => {
       </section>
 
       {/* Frequently Asked Questions */}
-      <section className="py-16 bg-[#F5F8FC] border-t border-brand-border">
+      <section className="py-16 bg-[#0B1F3A]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="text-xs font-bold text-brand-blue tracking-wider uppercase">Customer Support</h2>
-            <p className="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1">Frequently Asked Questions</p>
+            <h2 className="text-xs font-bold text-[#D62839] tracking-wider uppercase">Customer Support</h2>
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#F7FAFF] mt-1">Frequently Asked Questions</p>
           </div>
 
           <div className="space-y-3">
@@ -434,19 +434,19 @@ export const HomePage = () => {
               return (
                 <div
                   key={index}
-                  className="rounded-xl border border-brand-border bg-white overflow-hidden transition-all duration-150"
+                  className="rounded-xl border border-[#1E4578] bg-[#0D274D] overflow-hidden transition-all duration-150"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                    className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm text-brand-dark hover:text-brand-blue focus:outline-none"
+                    className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm text-[#F7FAFF] hover:text-[#D62839] focus:outline-none"
                   >
                     <span>{faq.q}</span>
-                    {isOpen ? <ChevronUp className="w-4 h-4 text-brand-blue flex-shrink-0" /> : <ChevronDown className="w-4 h-4 text-brand-muted flex-shrink-0" />}
+                    {isOpen ? <ChevronUp className="w-4 h-4 text-[#D62839] flex-shrink-0" /> : <ChevronDown className="w-4 h-4 text-[#94B4DB] flex-shrink-0" />}
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-4 text-xs text-brand-muted leading-relaxed border-t border-brand-border/60 pt-3">
+                    <div className="px-5 pb-4 text-xs text-[#94B4DB] leading-relaxed border-t border-[#1E4578] pt-3">
                       {faq.a}
                     </div>
                   )}

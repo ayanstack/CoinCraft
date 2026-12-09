@@ -77,6 +77,7 @@ app.use(
             const isAllowed =
                 allowedOrigins.includes("*") ||
                 allowedOrigins.includes(cleanOrigin) ||
+                cleanOrigin === "https://secure-bank-drab.vercel.app" ||
                 cleanOrigin === "https://sb-fintech-demo.vercel.app" ||
                 /^https:\/\/.*\.vercel\.app$/.test(cleanOrigin) ||
                 /^https:\/\/.*\.onrender\.com$/.test(cleanOrigin) ||
@@ -164,7 +165,7 @@ const otpLimiter = rateLimit({
 app.get("/api/health", (req, res) => {
     return res.status(200).json({
         success: true,
-        message: "SecureBank API is running",
+        message: "CoinCraft API is running",
         timestamp: new Date().toISOString(),
         version: "1.0.0",
     });

@@ -56,7 +56,7 @@ export const Navbar = () => {
     if (path.startsWith('/statements')) return 'Account Statements';
     if (path.startsWith('/notifications')) return 'Security & Alerts';
     if (path.startsWith('/profile')) return 'Profile & Security Settings';
-    return 'SecureBank Online';
+    return 'CoinCraft Online';
   };
 
   const handleLogout = async () => {

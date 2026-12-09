@@ -1,6 +1,6 @@
-# SecureBank — Production Backend Documentation
+# CoinCraft — Production Backend Documentation
 
-SecureBank is a resilient, banking-grade backend built with Node.js ES modules, Express 5, and MongoDB/Mongoose. It features strict RBAC, multi-document ACID transactions with 2-phase conditional fallback, idempotency protections, anti-enumeration security, and NoSQL injection safeguards.
+CoinCraft is a resilient, banking-grade backend built with Node.js ES modules, Express 5, and MongoDB/Mongoose. It features strict RBAC, multi-document ACID transactions with 2-phase conditional fallback, idempotency protections, anti-enumeration security, and NoSQL injection safeguards.
 
 ---
 
@@ -35,7 +35,7 @@ SecureBank is a resilient, banking-grade backend built with Node.js ES modules, 
    PORT=5000
    NODE_ENV=development
    CLIENT_URL=http://localhost:5173
-   MONGO_URI=mongodb://localhost:27017/securebank
+   MONGO_URI=mongodb://localhost:27017/coincraft
    JWT_ACCESS_SECRET=your_jwt_access_secret_min_32_characters_long
    JWT_REFRESH_SECRET=your_jwt_refresh_secret_min_32_characters_long
    EMAIL_USER=your_email@gmail.com

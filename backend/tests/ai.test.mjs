@@ -18,7 +18,7 @@ describe("AI Banking Features & Intelligence Verification Suite", () => {
         await startTestServer();
 
         // Register and verify test customer
-        const email = `ai.tester.${Date.now()}@securebank.test`;
+        const email = `ai.tester.${Date.now()}@coincraft.test`;
         const regRes = await api("POST", "/api/auth/register", {
             body: {
                 firstName: "AITest",

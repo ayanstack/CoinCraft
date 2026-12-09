@@ -346,27 +346,27 @@ export const ProfilePage = () => {
     <div className="space-y-6 select-none max-w-4xl mx-auto">
       {/* Header */}
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold text-brand-dark tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#F7FAFF] tracking-tight">
           Profile & Security Settings
         </h2>
-        <p className="text-xs text-brand-muted mt-0.5">
+        <p className="text-xs text-[#94B4DB] mt-0.5">
           Manage your personal information, authorization PIN, passwords, and active devices.
         </p>
       </div>
 
       {/* Profile Overview Card */}
-      <Card className="p-5 bg-gradient-to-r from-brand-dark to-[#002B5A] text-white">
+      <Card className="p-5 bg-gradient-to-r from-[#0B1F3A] to-[#12325E] text-white">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
-          <div className="w-16 h-16 rounded-2xl bg-brand-blue flex items-center justify-center text-xl font-bold text-white shadow-md flex-shrink-0">
+          <div className="w-16 h-16 rounded-2xl bg-[#D62839] flex items-center justify-center text-xl font-bold text-white shadow-md flex-shrink-0">
             {getInitials(user?.firstName, user?.lastName)}
           </div>
           <div className="flex-1">
             <h3 className="text-lg font-bold text-white">
               {user?.firstName} {user?.lastName}
             </h3>
-            <p className="text-xs text-white/70 mt-0.5">{user?.email}</p>
+            <p className="text-xs text-[#94B4DB] mt-0.5">{user?.email}</p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3">
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/20 text-white font-medium">
+              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/15 text-white font-medium">
                 Customer ID: {user?.id?.slice(-8) || 'VERIFIED'}
               </span>
               <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold border border-emerald-500/30">
@@ -387,14 +387,14 @@ export const ProfilePage = () => {
       </Card>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 p-1 bg-white rounded-xl border border-brand-border overflow-x-auto shadow-sm">
+      <div className="flex items-center gap-2 p-1 bg-[#0D274D] rounded-xl border border-[#1E4578] overflow-x-auto shadow-sm">
         <button
           type="button"
           onClick={() => setActiveTab('profile')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
             activeTab === 'profile'
-              ? 'bg-brand-blue text-white shadow-sm'
-              : 'text-brand-muted hover:text-brand-dark'
+              ? 'bg-[#D62839] text-white shadow-sm'
+              : 'text-[#94B4DB] hover:text-white'
           }`}
         >
           <User className="w-4 h-4" /> Personal Details
@@ -405,8 +405,8 @@ export const ProfilePage = () => {
           onClick={() => setActiveTab('pin')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
             activeTab === 'pin'
-              ? 'bg-brand-blue text-white shadow-sm'
-              : 'text-brand-muted hover:text-brand-dark'
+              ? 'bg-[#D62839] text-white shadow-sm'
+              : 'text-[#94B4DB] hover:text-white'
           }`}
         >
           <KeyRound className="w-4 h-4" /> Transaction PIN
@@ -417,8 +417,8 @@ export const ProfilePage = () => {
           onClick={() => setActiveTab('security')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
             activeTab === 'security'
-              ? 'bg-brand-blue text-white shadow-sm'
-              : 'text-brand-muted hover:text-brand-dark'
+              ? 'bg-[#D62839] text-white shadow-sm'
+              : 'text-[#94B4DB] hover:text-white'
           }`}
         >
           <Lock className="w-4 h-4" /> Password
@@ -429,8 +429,8 @@ export const ProfilePage = () => {
           onClick={() => setActiveTab('sessions')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
             activeTab === 'sessions'
-              ? 'bg-brand-blue text-white shadow-sm'
-              : 'text-brand-muted hover:text-brand-dark'
+              ? 'bg-[#D62839] text-white shadow-sm'
+              : 'text-[#94B4DB] hover:text-white'
           }`}
         >
           <Laptop className="w-4 h-4" /> Active Devices
@@ -505,9 +505,9 @@ export const ProfilePage = () => {
           </CardHeader>
           <CardContent>
             <form onSubmit={handlePinSubmit} className="space-y-4 max-w-md">
-              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900">
-                <p className="font-bold">⚠️ Educational Simulation Environment</p>
-                <p className="mt-0.5 text-amber-800">
+              <div className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">
+                <p className="font-bold text-amber-100">⚠️ Educational Simulation Environment</p>
+                <p className="mt-0.5 text-amber-200/90">
                   Choose a dummy 4-digit code (e.g., 1234) for testing. <strong>Never</strong> enter or reuse your real bank ATM, card, or UPI PIN.
                 </p>
               </div>
@@ -681,21 +681,21 @@ export const ProfilePage = () => {
                 No session records found.
               </div>
             ) : (
-              <div className="divide-y divide-brand-border">
+              <div className="divide-y divide-[#1E4578]">
                 {sessions.map((sess) => {
                   const sId = sess.id || sess._id;
                   return (
                     <div
                       key={sId}
-                      className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-brand-bg/50 transition-colors"
+                      className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-[#12325E]/40 transition-colors"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="p-2.5 rounded-xl bg-brand-light text-brand-blue flex-shrink-0">
+                        <div className="p-2.5 rounded-xl bg-[#081526] border border-[#1E4578] text-[#D62839] flex-shrink-0">
                           <Laptop className="w-5 h-5" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-brand-dark">
+                            <span className="text-xs font-bold text-[#F7FAFF]">
                               {sess.ipAddress || '127.0.0.1'}
                             </span>
                             {sess.isCurrentSession && (
@@ -704,10 +704,10 @@ export const ProfilePage = () => {
                               </Badge>
                             )}
                           </div>
-                          <p className="text-[11px] text-brand-muted mt-0.5 truncate max-w-xs sm:max-w-md">
+                          <p className="text-[11px] text-[#94B4DB] mt-0.5 truncate max-w-xs sm:max-w-md">
                             {sess.userAgent || 'Web Browser'}
                           </p>
-                          <span className="text-[10px] text-brand-muted/80 block mt-1">
+                          <span className="text-[10px] text-[#628CBF] block mt-1">
                             Logged in {formatDateTime(sess.createdAt)}
                           </span>
                         </div>
@@ -717,7 +717,7 @@ export const ProfilePage = () => {
                         <button
                           type="button"
                           onClick={() => handleRevokeSingleSession(sId)}
-                          className="text-xs font-semibold text-brand-accent hover:underline flex items-center gap-1"
+                          className="text-xs font-semibold text-[#D62839] hover:underline flex items-center gap-1"
                         >
                           <LogOut className="w-3.5 h-3.5" /> Terminate
                         </button>

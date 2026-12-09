@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, Info } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 
 export const DemoBanner = ({ variant = 'banner', className = '' }) => {
   if (variant === 'compact') {
@@ -19,7 +19,7 @@ export const DemoBanner = ({ variant = 'banner', className = '' }) => {
           Educational Portfolio Demo
         </span>
         <span className="text-slate-950 leading-tight">
-          SecureBank is a software engineering portfolio simulation. <strong>It is NOT a real bank.</strong> Never submit real banking passwords, ATM/UPI PINs, or sensitive financial data.
+          CoinCraft is a software engineering portfolio simulation. <strong>It is NOT a real bank.</strong> Never submit real banking passwords, ATM/UPI PINs, or sensitive financial data.
         </span>
       </div>
     </div>

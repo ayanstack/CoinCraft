@@ -22,7 +22,7 @@ export const PublicFooter = () => {
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="light" size="lg" />
             <p className="text-sm text-[#94B4DB] max-w-sm leading-relaxed">
-              SecureBank is an educational MERN full-stack banking simulation built for portfolio evaluation and technical interviews. Not a real bank or financial repository.
+              CoinCraft is an educational MERN full-stack banking simulation built for portfolio evaluation and technical interviews. Not a real bank or financial repository.
             </p>
 
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 max-w-sm">
@@ -107,7 +107,7 @@ export const PublicFooter = () => {
               <div className="pt-2">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D62839] hover:text-white transition-colors"
                 >
                   <Lock className="w-3.5 h-3.5" /> Access Customer NetBanking
                 </Link>
@@ -119,7 +119,7 @@ export const PublicFooter = () => {
         {/* Bottom Bar: Regulatory & Copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <p>
-            &copy; {new Date().getFullYear()} SecureBank Demo — Educational Portfolio Project. Developed for technical demonstration only. Not a licensed or chartered financial institution.
+            &copy; {new Date().getFullYear()} CoinCraft Demo — Educational Portfolio Project. Developed for technical demonstration only. Not a licensed or chartered financial institution.
           </p>
 
           <div className="flex items-center gap-6">

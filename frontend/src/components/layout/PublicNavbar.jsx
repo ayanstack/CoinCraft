@@ -4,14 +4,9 @@ import { useSelector } from 'react-redux';
 import {
   ShieldCheck,
   Lock,
-  Phone,
-  HelpCircle,
   Menu,
   X,
-  ChevronRight,
   ArrowRight,
-  ExternalLink,
-  Smartphone,
   Globe,
 } from 'lucide-react';
 import Logo from '../common/Logo';
@@ -43,8 +38,8 @@ export const PublicNavbar = () => {
             <span className="font-semibold text-white tracking-wide flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5 text-[#D62839]" /> Simulated Digital Banking
             </span>
-            <span className="text-white/60 hover:text-white cursor-pointer transition-colors">Portfolio Prototype</span>
-            <span className="text-white/60 hover:text-white cursor-pointer transition-colors">Not a Real Financial Institution</span>
+            <span className="text-white/60">Portfolio Prototype</span>
+            <span className="text-white/60">Not a Real Financial Institution</span>
           </div>
 
           <div className="flex items-center gap-5 text-white/80">
@@ -122,12 +117,12 @@ export const PublicNavbar = () => {
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* Mobile & Tablet Menu Button */}
+          <div className="flex lg:hidden items-center gap-2">
             {isAuthenticated && (
               <Link
                 to="/dashboard"
-                className="text-xs px-3 py-1.5 bg-brand-dark text-white font-semibold rounded-lg"
+                className="sm:hidden text-xs px-3 py-1.5 bg-[#D62839] text-white font-semibold rounded-lg"
               >
                 Dashboard
               </Link>
@@ -135,7 +130,7 @@ export const PublicNavbar = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-brand-dark hover:bg-brand-light focus:outline-none"
+              className="p-2 rounded-lg text-[#F7FAFF] hover:bg-[#12325E] border border-[#1E4578] focus:outline-none"
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -146,13 +141,15 @@ export const PublicNavbar = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-brand-border px-4 py-5 space-y-4 shadow-xl animate-in slide-in-from-top-2">
+        <div className="lg:hidden bg-[#0D274D] border-t border-[#1E4578] px-4 py-5 space-y-4 shadow-xl">
           <nav className="flex flex-col space-y-2">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
               className={`px-3 py-2 rounded-lg text-sm font-semibold ${
-                isActive('/') ? 'bg-brand-light text-brand-blue' : 'text-brand-dark hover:bg-brand-bg'
+                isActive('/')
+                  ? 'bg-[#D62839] text-white'
+                  : 'text-[#94B4DB] hover:bg-[#12325E] hover:text-[#F7FAFF]'
               }`}
             >
               Home
@@ -165,8 +162,8 @@ export const PublicNavbar = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-3 py-2 rounded-lg text-sm font-semibold ${
                   isActive(link.path)
-                    ? 'bg-brand-light text-brand-blue'
-                    : 'text-brand-dark hover:bg-brand-bg'
+                    ? 'bg-[#D62839] text-white'
+                    : 'text-[#94B4DB] hover:bg-[#12325E] hover:text-[#F7FAFF]'
                 }`}
               >
                 {link.label}
@@ -174,12 +171,12 @@ export const PublicNavbar = () => {
             ))}
           </nav>
 
-          <div className="pt-4 border-t border-brand-border flex flex-col gap-2.5">
+          <div className="pt-4 border-t border-[#1E4578] flex flex-col gap-2.5 sm:hidden">
             {isAuthenticated ? (
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-brand-dark text-white font-semibold text-sm shadow-sm"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#D62839] text-white font-semibold text-sm shadow-sm"
               >
                 <span>Go to NetBanking Portal</span>
                 <ArrowRight className="w-4 h-4" />
@@ -189,16 +186,16 @@ export const PublicNavbar = () => {
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-brand-dark text-white font-semibold text-sm shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#D62839] text-white font-semibold text-sm shadow-sm"
                 >
-                  <Lock className="w-4 h-4 text-brand-blue" />
+                  <Lock className="w-4 h-4" />
                   <span>Demo Banking Login</span>
                 </Link>
 
                 <Link
                   to="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 rounded-lg border border-brand-border text-brand-dark font-semibold text-sm hover:border-brand-blue"
+                  className="w-full text-center py-2.5 rounded-lg border border-[#1E4578] text-[#F7FAFF] font-semibold text-sm hover:border-[#D62839]"
                 >
                   Open Demo Simulation Account
                 </Link>
@@ -206,9 +203,9 @@ export const PublicNavbar = () => {
             )}
           </div>
 
-          <div className="pt-3 border-t border-brand-border text-xs text-brand-muted flex items-center justify-between">
-            <span>Portfolio Project Helpline: +91 6267239091</span>
-            <span className="flex items-center gap-1 text-brand-success font-medium">
+          <div className="pt-3 border-t border-[#1E4578] text-xs text-[#94B4DB] flex items-center justify-between">
+            <span>Helpline: +91 6267239091</span>
+            <span className="flex items-center gap-1 text-emerald-400 font-medium">
               <ShieldCheck className="w-3.5 h-3.5" /> Simulation Mode
             </span>
           </div>

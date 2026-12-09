@@ -72,7 +72,5 @@
   }
 }
 
-.animate-spin-360 {
-  animation: spin-slow-360 8s linear infinite;
-}
+/* Disabled logo 360 spin */
 

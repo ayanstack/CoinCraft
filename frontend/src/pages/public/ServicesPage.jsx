@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { CreditCard, Send, FileText, Bell, KeyRound, ShieldCheck, ArrowRight, Check } from 'lucide-react';
+import { CreditCard, Send, FileText, Bell, ShieldCheck, ArrowRight, Check } from 'lucide-react';
 import PublicNavbar from '../../components/layout/PublicNavbar';
 import PublicFooter from '../../components/layout/PublicFooter';
 
@@ -27,7 +27,7 @@ export const ServicesPage = () => {
       title: 'Real-Time IMPS / NEFT Transfers',
       desc: 'Send money instantly to verified beneficiaries with bank-level verification and zero transaction fees.',
       icon: Send,
-      authPath: '/transfers',
+      authPath: '/transfer',
       features: ['Cryptographic Transaction PIN security', 'Idempotency key prevents double debit', 'Instant confirmation reference', 'Instant refund on transfer reversal'],
     },
     {
@@ -54,16 +54,16 @@ export const ServicesPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-dark flex flex-col font-sans">
+    <div className="min-h-screen bg-[#081526] text-[#F7FAFF] flex flex-col font-sans">
       <PublicNavbar />
 
-      <section className="bg-gradient-to-r from-[#002b59] to-[#003b7a] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#001f3f]">
+      <section className="bg-gradient-to-r from-[#081526] to-[#0D274D] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#1E4578]">
         <div className="max-w-7xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 uppercase tracking-wider">
             <CreditCard className="w-3.5 h-3.5" /> Simulated Banking Solutions • Demo Environment
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">Simulated Banking Features</h1>
-          <p className="text-sm sm:text-base text-white/80 max-w-2xl">
+          <p className="text-sm sm:text-base text-[#94B4DB] max-w-2xl">
             A comprehensive suite of simulated financial workflows operating exclusively on virtual test balances for portfolio demonstrations. Not a real bank.
           </p>
         </div>
@@ -77,19 +77,19 @@ export const ServicesPage = () => {
               return (
                 <div
                   key={index}
-                  className="p-7 rounded-2xl bg-white border border-brand-border hover:border-brand-blue/40 shadow-sm hover:shadow-card transition-all duration-200 flex flex-col justify-between"
+                  className="p-7 rounded-2xl bg-[#0D274D] border border-[#1E4578] hover:border-[#D62839]/50 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between"
                 >
                   <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center font-bold">
+                    <div className="w-12 h-12 rounded-xl bg-[#D62839]/15 text-[#D62839] border border-[#D62839]/30 flex items-center justify-center font-bold">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold text-brand-dark">{service.title}</h3>
-                    <p className="text-xs text-brand-muted leading-relaxed">{service.desc}</p>
+                    <h3 className="text-lg font-bold text-[#F7FAFF]">{service.title}</h3>
+                    <p className="text-xs text-[#94B4DB] leading-relaxed">{service.desc}</p>
 
-                    <div className="pt-2 border-t border-brand-border space-y-2">
+                    <div className="pt-2 border-t border-[#1E4578] space-y-2">
                       {service.features.map((feat, fidx) => (
-                        <div key={fidx} className="flex items-center gap-2 text-xs text-brand-dark font-medium">
-                          <Check className="w-3.5 h-3.5 text-brand-success flex-shrink-0" />
+                        <div key={fidx} className="flex items-center gap-2 text-xs text-[#F7FAFF]/90 font-medium">
+                          <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -99,7 +99,7 @@ export const ServicesPage = () => {
                   <div className="pt-6">
                     <Link
                       to={isAuthenticated ? (service.authPath || '/dashboard') : '/register'}
-                      className="text-xs font-bold text-brand-blue hover:text-brand-dark inline-flex items-center gap-1.5 transition-colors"
+                      className="text-xs font-bold text-[#D62839] hover:text-white inline-flex items-center gap-1.5 transition-colors"
                     >
                       <span>{isAuthenticated ? 'Access this Service' : 'Get Started with this Service'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

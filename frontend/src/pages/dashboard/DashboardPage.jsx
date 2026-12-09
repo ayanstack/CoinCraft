@@ -133,10 +133,10 @@ export const DashboardPage = () => {
           {/* 360 Degree Continuously Rotating Animated Logo Badge */}
           <div
             className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center border transition-all duration-300 ${greeting.bgGlow}`}
-            title={`${greeting.text} - SecureBank`}
+            title={`${greeting.text} - CoinCraft`}
           >
             <GreetingIcon
-              className={`w-6 h-6 sm:w-6.5 sm:h-6.5 ${greeting.iconColor} animate-spin-360`}
+              className={`w-6 h-6 sm:w-6.5 sm:h-6.5 ${greeting.iconColor}`}
             />
           </div>
 
@@ -146,7 +146,7 @@ export const DashboardPage = () => {
               <span className="text-[#D62839] drop-shadow-sm">{user?.firstName || 'Valued Customer'}</span>
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted mt-0.5">
-              Welcome to your SecureBank digital portal. Here is your financial snapshot.
+              Welcome to your CoinCraft digital portal. Here is your financial snapshot.
             </p>
           </div>
         </div>
@@ -191,7 +191,7 @@ export const DashboardPage = () => {
                     <ShieldCheck className="w-4 h-4 text-[#D62839]" />
                   </div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-white/80">
-                    SecureBank Premium NetBanking
+                    CoinCraft Premium NetBanking
                   </span>
                 </div>
 
@@ -320,13 +320,13 @@ export const DashboardPage = () => {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <CreditCard
-                            className={`w-4 h-4 ${isSelected ? 'text-brand-blue' : 'text-brand-muted'}`}
+                            className={`w-4 h-4 ${isSelected ? 'text-[#D62839]' : 'text-[#94B4DB]'}`}
                           />
-                          <span className="text-xs font-bold text-brand-text">
+                          <span className="text-xs font-bold text-[#F7FAFF]">
                             {acc.accountType}
                           </span>
                           {acc.isPrimary && (
-                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-brand-blue text-white font-semibold">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#D62839] text-white font-semibold">
                               Primary
                             </span>
                           )}
@@ -339,11 +339,11 @@ export const DashboardPage = () => {
                         </Badge>
                       </div>
 
-                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-brand-border/60">
-                        <span className="text-xs text-brand-muted font-mono">
+                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#1E4578]">
+                        <span className="text-xs text-[#94B4DB] font-mono">
                           {maskAccountNumber(acc.accountNumber)}
                         </span>
-                        <span className="text-xs font-bold text-brand-text">
+                        <span className="text-xs font-bold text-[#F7FAFF]">
                           {isBalanceVisible ? formatCurrency(acc.balance) : '₹ ••••••'}
                         </span>
                       </div>
@@ -354,7 +354,7 @@ export const DashboardPage = () => {
             )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-brand-border">
+          <div className="mt-4 pt-3 border-t border-[#1E4578]">
             <Button
               variant="outline"
               size="sm"
@@ -380,7 +380,7 @@ export const DashboardPage = () => {
               </div>
               <Link
                 to="/transactions"
-                className="text-xs font-bold text-brand-blue hover:underline inline-flex items-center gap-1"
+                className="text-xs font-bold text-[#D62839] hover:text-white hover:underline inline-flex items-center gap-1"
               >
                 View Full Statement <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -398,7 +398,7 @@ export const DashboardPage = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-brand-bg/60 text-[11px] uppercase tracking-wider text-brand-muted border-b border-brand-border">
+                      <tr className="bg-[#081526]/60 text-[11px] uppercase tracking-wider text-[#94B4DB] border-b border-[#1E4578]">
                         <th className="py-3 px-5 font-semibold">Date & Time</th>
                         <th className="py-3 px-5 font-semibold">Description</th>
                         <th className="py-3 px-5 font-semibold">Type</th>
@@ -406,7 +406,7 @@ export const DashboardPage = () => {
                         <th className="py-3 px-5 font-semibold text-center">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-brand-border text-xs">
+                    <tbody className="divide-y divide-[#1E4578] text-xs">
                       {recentTransactions.map((tx) => {
                         const isCredit =
                           tx.type === 'DEPOSIT' ||
@@ -415,22 +415,22 @@ export const DashboardPage = () => {
                         return (
                           <tr
                             key={tx.id || tx._id || tx.transactionId}
-                            className="hover:bg-brand-light/40 transition-colors"
+                            className="hover:bg-[#12325E]/60 transition-colors"
                           >
-                            <td className="py-3.5 px-5 text-brand-muted font-medium whitespace-nowrap">
+                            <td className="py-3.5 px-5 text-[#94B4DB] font-medium whitespace-nowrap">
                               {formatDateOnly(tx.createdAt)}
                             </td>
-                            <td className="py-3.5 px-5 font-semibold text-brand-dark max-w-xs truncate">
+                            <td className="py-3.5 px-5 font-semibold text-[#F7FAFF] max-w-xs truncate">
                               {tx.description || 'Banking Transaction'}
                             </td>
                             <td className="py-3.5 px-5">
-                              <span className="text-[11px] text-brand-muted font-medium">
+                              <span className="text-[11px] text-[#94B4DB] font-medium">
                                 {tx.type?.replace('_', ' ')}
                               </span>
                             </td>
                             <td
                               className={`py-3.5 px-5 text-right font-bold whitespace-nowrap ${
-                                isCredit ? 'text-brand-success' : 'text-brand-accent'
+                                isCredit ? 'text-emerald-400' : 'text-[#D62839]'
                               }`}
                             >
                               {isCredit ? '+' : '-'}{' '}
@@ -468,21 +468,21 @@ export const DashboardPage = () => {
               <CardTitle>Security & NetBanking Tips</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-blue-50/60 border border-blue-100">
-                <ShieldCheck className="w-5 h-5 text-brand-blue flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#081526] border border-[#1E4578]">
+                <ShieldCheck className="w-5 h-5 text-[#D62839] flex-shrink-0 mt-0.5" />
                 <div className="text-xs">
-                  <p className="font-bold text-brand-dark">Never Share Your PIN</p>
-                  <p className="text-brand-muted mt-0.5 leading-relaxed">
-                    SecureBank representatives will never ask for your 4-digit transaction PIN, password, or OTP.
+                  <p className="font-bold text-[#F7FAFF]">Never Share Your PIN</p>
+                  <p className="text-[#94B4DB] mt-0.5 leading-relaxed">
+                    CoinCraft representatives will never ask for your 4-digit transaction PIN, password, or OTP.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
-                <Sparkles className="w-5 h-5 text-brand-success flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#081526] border border-[#1E4578]">
+                <Sparkles className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
                 <div className="text-xs">
-                  <p className="font-bold text-brand-dark">Instant IMPS Transfers</p>
-                  <p className="text-brand-muted mt-0.5 leading-relaxed">
+                  <p className="font-bold text-[#F7FAFF]">Instant IMPS Transfers</p>
+                  <p className="text-[#94B4DB] mt-0.5 leading-relaxed">
                     Add beneficiaries once and send up to ₹50,000 per transfer with zero waiting time.
                   </p>
                 </div>

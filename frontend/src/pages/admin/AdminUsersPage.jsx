@@ -530,38 +530,38 @@ export const AdminUsersPage = () => {
           title={`Customer Profile: ${selectedUser.firstName} ${selectedUser.lastName}`}
           size="md"
         >
-          <div className="space-y-4 text-xs text-brand-dark">
-            <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border">
+          <div className="space-y-4 text-xs text-[#F7FAFF]">
+            <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[#081526] border border-[#1E4578]">
               <div>
-                <span className="text-brand-muted block font-semibold">Customer ID</span>
-                <span className="font-mono">{selectedUser._id}</span>
+                <span className="text-[#94B4DB] block font-semibold">Customer ID</span>
+                <span className="font-mono text-[#F7FAFF]">{selectedUser._id}</span>
               </div>
               <div>
-                <span className="text-brand-muted block font-semibold">Email Address</span>
-                <span>{selectedUser.email}</span>
+                <span className="text-[#94B4DB] block font-semibold">Email Address</span>
+                <span className="text-[#F7FAFF] break-all">{selectedUser.email}</span>
               </div>
               <div>
-                <span className="text-brand-muted block font-semibold">Registered Phone</span>
-                <span>{selectedUser.phone || 'N/A'}</span>
+                <span className="text-[#94B4DB] block font-semibold">Registered Phone</span>
+                <span className="text-[#F7FAFF]">{selectedUser.phone || 'N/A'}</span>
               </div>
               <div>
-                <span className="text-brand-muted block font-semibold">Assigned Role</span>
-                <span className="font-bold text-brand-blue">{selectedUser.role}</span>
+                <span className="text-[#94B4DB] block font-semibold">Assigned Role</span>
+                <span className="font-bold text-[#D62839]">{selectedUser.role}</span>
               </div>
               <div>
-                <span className="text-brand-muted block font-semibold">Transaction PIN</span>
-                <span>{selectedUser.isTransactionPinSet ? 'Configured' : 'Not Set'}</span>
+                <span className="text-[#94B4DB] block font-semibold">Transaction PIN</span>
+                <span className="text-[#F7FAFF]">{selectedUser.isTransactionPinSet ? 'Configured' : 'Not Set'}</span>
               </div>
               <div>
-                <span className="text-brand-muted block font-semibold">Registration Date</span>
-                <span>{formatDateTime(selectedUser.createdAt)}</span>
+                <span className="text-[#94B4DB] block font-semibold">Registration Date</span>
+                <span className="text-[#F7FAFF]">{formatDateTime(selectedUser.createdAt)}</span>
               </div>
             </div>
 
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setSelectedUser(null)}
-                className="px-4 py-2 rounded-xl bg-brand-dark text-white text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-[#12325E] hover:bg-[#1A437C] border border-[#1E4578] text-white text-xs font-bold"
               >
                 Close Inspector
               </button>
@@ -578,37 +578,37 @@ export const AdminUsersPage = () => {
           title={`Review Anomaly: ${reviewModalAlert.alertType}`}
           size="md"
         >
-          <div className="space-y-4 text-xs text-brand-dark">
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 space-y-2">
+          <div className="space-y-4 text-xs text-[#F7FAFF]">
+            <div className="p-3 rounded-xl bg-[#081526] border border-[#1E4578] text-[#F7FAFF] space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-rose-400">Severity: {reviewModalAlert.severity}</span>
-                <span className="text-[10px] text-slate-400">{formatDateTime(reviewModalAlert.createdAt)}</span>
+                <span className="text-[10px] text-[#94B4DB]">{formatDateTime(reviewModalAlert.createdAt)}</span>
               </div>
-              <p className="text-xs text-slate-300">{reviewModalAlert.description}</p>
+              <p className="text-xs text-[#94B4DB]">{reviewModalAlert.description}</p>
               {reviewModalAlert.user && (
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                <div className="pt-2 border-t border-[#1E4578] text-[11px] text-[#94B4DB]">
                   Target Account Owner: <strong className="text-white">{reviewModalAlert.user.firstName} {reviewModalAlert.user.lastName}</strong> ({reviewModalAlert.user.email})
                 </div>
               )}
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-slate-700">Resolution & Audit Notes</label>
+              <label className="block text-xs font-semibold text-[#94B4DB]">Resolution & Audit Notes</label>
               <textarea
                 rows={3}
                 value={reviewNotes}
                 onChange={(e) => setReviewNotes(e.target.value)}
                 placeholder="Enter investigation findings, rationale, or officer notes..."
-                className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-rose-600"
+                className="w-full text-xs p-2.5 rounded-xl bg-[#081526] text-[#F7FAFF] placeholder-[#628CBF] border border-[#1E4578] focus:outline-none focus:border-[#D62839]"
               />
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-200">
+            <div className="flex items-center justify-between pt-3 border-t border-[#1E4578]">
               <button
                 type="button"
                 onClick={() => handleReviewFraudAlert('DISMISSED')}
                 disabled={isSubmittingReview}
-                className="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs"
+                className="px-3 py-1.5 rounded-lg bg-[#12325E] hover:bg-[#1A437C] text-[#F7FAFF] border border-[#1E4578] font-semibold text-xs"
               >
                 Dismiss False Positive
               </button>

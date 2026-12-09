@@ -1,7 +1,17 @@
 import { io } from 'socket.io-client';
 import { getAccessToken } from './api';
 
-const socketURL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+const resolveSocketUrl = () => {
+  if (import.meta.env.VITE_SOCKET_URL) {
+    return import.meta.env.VITE_SOCKET_URL;
+  }
+  if (import.meta.env.VITE_API_BASE_URL) {
+    return import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, '');
+  }
+  return 'https://securebank-7hv8.onrender.com';
+};
+
+const socketURL = resolveSocketUrl();
 
 let socket = null;
 
@@ -22,7 +32,7 @@ export const initializeSocket = (onNotificationReceived) => {
   });
 
   socket.on('connect', () => {
-    // Connected to SecureBank real-time notification gateway
+    // Connected to CoinCraft real-time notification gateway
   });
 
   socket.on('notification', (data) => {

@@ -109,9 +109,8 @@ export const AccountsPage = () => {
         addToast({
           type: 'info',
           title: isFrozen ? 'Account Unfrozen' : 'Account Frozen',
-          message: `Account ${maskAccountNumber(account.accountNumber)} is now ${
-            isFrozen ? 'ACTIVE' : 'FROZEN'
-          }.`,
+          message: `Account ${maskAccountNumber(account.accountNumber)} is now ${isFrozen ? 'ACTIVE' : 'FROZEN'
+            }.`,
         })
       );
     } else {
@@ -247,14 +246,14 @@ export const AccountsPage = () => {
       {/* Top Action Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 border border-amber-500/30 mb-1">
-            <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-1">
+            <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
             Simulated Accounts • Virtual Demo Balances
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-brand-dark tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#F7FAFF] tracking-tight">
             Accounts Portfolio
           </h2>
-          <p className="text-xs text-brand-muted mt-0.5">
+          <p className="text-xs text-[#94B4DB] mt-0.5">
             Manage your simulated savings and current accounts. All balances are virtual demo credits.
           </p>
         </div>
@@ -274,7 +273,7 @@ export const AccountsPage = () => {
         <EmptyState
           icon={CreditCard}
           title="No bank accounts opened yet"
-          description="Open your first SecureBank savings account instantly with full NetBanking privileges."
+          description="Open your first CoinCraft savings account instantly with full NetBanking privileges."
           actionLabel="Create Savings Account"
           onAction={() => setIsNewAccountOpen(true)}
           className="py-12"
@@ -289,21 +288,20 @@ export const AccountsPage = () => {
             return (
               <Card
                 key={accId}
-                className={`relative flex flex-col justify-between transition-all ${
-                  acc.isPrimary ? 'ring-2 ring-brand-blue/30' : ''
-                } ${isFrozen ? 'bg-slate-50 opacity-90' : 'bg-white'}`}
+                className={`relative flex flex-col justify-between transition-all ${acc.isPrimary ? 'ring-2 ring-[#D62839]/40' : ''
+                  } ${isFrozen ? 'opacity-80' : ''}`}
                 hover
               >
                 {/* Card Top */}
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-2 mb-4">
                     <div className="flex items-center gap-2">
-                      <div className="p-2 rounded-xl bg-brand-light text-brand-blue">
+                      <div className="p-2 rounded-xl bg-[#12325E] text-[#D62839] border border-[#1E4578]">
                         <CreditCard className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-brand-dark">{acc.accountType}</h4>
-                        <span className="text-[10px] text-brand-muted">
+                        <h4 className="text-sm font-bold text-[#F7FAFF]">{acc.accountType}</h4>
+                        <span className="text-[10px] text-[#94B4DB]">
                           Opened {formatDateTime(acc.createdAt)}
                         </span>
                       </div>
@@ -311,7 +309,7 @@ export const AccountsPage = () => {
 
                     <div className="flex items-center gap-1.5">
                       {acc.isPrimary && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-blue text-white">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D62839] text-white">
                           Primary
                         </span>
                       )}
@@ -320,8 +318,8 @@ export const AccountsPage = () => {
                           acc.status === 'ACTIVE'
                             ? 'success'
                             : isFrozen
-                            ? 'warning'
-                            : 'danger'
+                              ? 'warning'
+                              : 'danger'
                         }
                         size="xs"
                       >
@@ -331,18 +329,18 @@ export const AccountsPage = () => {
                   </div>
 
                   {/* Account Number with Copy */}
-                  <div className="p-3 rounded-xl bg-brand-bg flex items-center justify-between border border-brand-border">
-                    <div className="font-mono text-xs font-semibold text-brand-dark tracking-wider">
+                  <div className="p-3 rounded-xl bg-[#081526] flex items-center justify-between border border-[#1E4578]">
+                    <div className="font-mono text-xs font-semibold text-[#F7FAFF] tracking-wider">
                       {maskAccountNumber(acc.accountNumber)}
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopy(acc.accountNumber, accId)}
-                      className="p-1 rounded text-brand-muted hover:text-brand-blue transition-colors"
+                      className="p-1 rounded text-[#94B4DB] hover:text-[#D62839] transition-colors"
                       title="Copy Full Account Number"
                     >
                       {copiedId === accId ? (
-                        <Check className="w-4 h-4 text-brand-success" />
+                        <Check className="w-4 h-4 text-emerald-400" />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
@@ -351,17 +349,17 @@ export const AccountsPage = () => {
 
                   {/* Balance Display */}
                   <div className="mt-4">
-                    <span className="text-[11px] text-brand-muted uppercase tracking-wider block">
+                    <span className="text-[11px] text-[#94B4DB] uppercase tracking-wider block">
                       Available Balance
                     </span>
-                    <span className="text-2xl font-extrabold text-brand-dark mt-0.5 block tracking-tight">
+                    <span className="text-2xl font-extrabold text-[#F7FAFF] mt-0.5 block tracking-tight">
                       {isBalanceVisible ? formatCurrency(acc.balance) : '₹ ••••••'}
                     </span>
                   </div>
 
                   {/* Quick Deposit / Withdraw Buttons */}
                   {!isClosed && !isFrozen && (
-                    <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-brand-border">
+                    <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#1E4578]">
                       <Button
                         variant="secondary"
                         size="sm"
@@ -385,19 +383,19 @@ export const AccountsPage = () => {
                 </div>
 
                 {/* Card Controls Footer */}
-                <div className="px-5 py-3 bg-brand-bg/60 border-t border-brand-border flex items-center justify-between text-xs">
+                <div className="px-5 py-3 bg-[#081526]/60 border-t border-[#1E4578] flex items-center justify-between text-xs">
                   {!acc.isPrimary && !isClosed && (
                     <button
                       type="button"
                       onClick={() => handleSetPrimary(acc)}
-                      className="text-brand-blue font-semibold hover:underline inline-flex items-center gap-1"
+                      className="text-[#94B4DB] hover:text-white font-semibold hover:underline inline-flex items-center gap-1"
                     >
                       <Star className="w-3.5 h-3.5" /> Make Primary
                     </button>
                   )}
                   {acc.isPrimary && (
-                    <span className="text-brand-muted text-[11px] font-medium flex items-center gap-1">
-                      <Shield className="w-3.5 h-3.5 text-brand-blue" /> Default Account
+                    <span className="text-[#94B4DB] text-[11px] font-medium flex items-center gap-1">
+                      <Shield className="w-3.5 h-3.5 text-[#D62839]" /> Default Account
                     </span>
                   )}
 
@@ -406,11 +404,10 @@ export const AccountsPage = () => {
                       <button
                         type="button"
                         onClick={() => handleFreezeToggle(acc)}
-                        className={`font-semibold inline-flex items-center gap-1 ${
-                          isFrozen
-                            ? 'text-brand-success hover:underline'
-                            : 'text-amber-600 hover:underline'
-                        }`}
+                        className={`font-semibold inline-flex items-center gap-1 ${isFrozen
+                            ? 'text-emerald-400 hover:underline'
+                            : 'text-amber-400 hover:underline'
+                          }`}
                       >
                         {isFrozen ? (
                           <>
@@ -428,7 +425,7 @@ export const AccountsPage = () => {
                       <button
                         type="button"
                         onClick={() => setCloseConfirmAccount(acc)}
-                        className="text-brand-accent font-semibold hover:underline inline-flex items-center gap-1"
+                        className="text-[#D62839] font-semibold hover:underline inline-flex items-center gap-1"
                       >
                         <XCircle className="w-3.5 h-3.5" /> Close
                       </button>
@@ -446,7 +443,7 @@ export const AccountsPage = () => {
         isOpen={isNewAccountOpen}
         onClose={() => setIsNewAccountOpen(false)}
         title="Open a New Bank Account"
-        description="Select the type of account you wish to create under your SecureBank profile."
+        description="Select the type of account you wish to create under your CoinCraft profile."
       >
         <form onSubmit={handleCreateAccount} className="space-y-4">
           <div className="space-y-2">
@@ -458,11 +455,10 @@ export const AccountsPage = () => {
                 <div
                   key={type}
                   onClick={() => setNewAccountType(type)}
-                  className={`p-3.5 rounded-xl border text-center cursor-pointer transition-all ${
-                    newAccountType === type
-                      ? 'border-brand-blue bg-brand-light text-brand-blue font-bold shadow-sm'
-                      : 'border-brand-border text-brand-text hover:bg-slate-50'
-                  }`}
+                  className={`p-3.5 rounded-xl border text-center cursor-pointer transition-all ${newAccountType === type
+                      ? 'border-[#D62839] bg-[#D62839]/15 text-[#F7FAFF] font-bold shadow-sm'
+                      : 'border-[#1E4578] bg-[#081526] text-[#94B4DB] hover:bg-[#12325E] hover:text-[#F7FAFF]'
+                    }`}
                 >
                   <span className="text-xs block">{type}</span>
                 </div>
@@ -470,9 +466,9 @@ export const AccountsPage = () => {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-xs text-brand-dark">
+          <div className="p-3.5 rounded-xl bg-[#081526] border border-[#1E4578] text-xs text-[#F7FAFF]">
             <p className="font-semibold">Instant Digital Issuance</p>
-            <p className="text-brand-muted mt-0.5">
+            <p className="text-[#94B4DB] mt-0.5">
               Your new account number will be generated immediately with ₹0 opening balance and full NetBanking access.
             </p>
           </div>
@@ -571,16 +567,16 @@ export const AccountsPage = () => {
         title="Confirm Account Closure"
       >
         <div className="space-y-4 text-center">
-          <div className="w-14 h-14 rounded-full bg-red-50 text-brand-accent flex items-center justify-center mx-auto border border-red-200">
+          <div className="w-14 h-14 rounded-full bg-[#D62839]/15 text-[#D62839] flex items-center justify-center mx-auto border border-[#D62839]/30">
             <AlertTriangle className="w-7 h-7" />
           </div>
 
           <div>
-            <h4 className="text-base font-bold text-brand-dark">
+            <h4 className="text-base font-bold text-[#F7FAFF]">
               Are you sure you want to close this account?
             </h4>
-            <p className="text-xs text-brand-muted mt-1 max-w-sm mx-auto leading-relaxed">
-              Account <strong>{maskAccountNumber(closeConfirmAccount?.accountNumber)}</strong> will be permanently deactivated. Any remaining balance must be transferred beforehand.
+            <p className="text-xs text-[#94B4DB] mt-1 max-w-sm mx-auto leading-relaxed">
+              Account <strong className="text-[#F7FAFF]">{maskAccountNumber(closeConfirmAccount?.accountNumber)}</strong> will be permanently deactivated. Any remaining balance must be transferred beforehand.
             </p>
           </div>
 

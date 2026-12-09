@@ -8,19 +8,19 @@ export const NotFoundPage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-brand-bg p-6 text-center select-none">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#081526] p-6 text-center select-none">
       <div className="mb-8">
-        <Logo size="lg" />
+        <Logo variant="light" size="lg" />
       </div>
 
-      <div className="w-20 h-20 rounded-3xl bg-red-50 text-brand-accent flex items-center justify-center mb-6 shadow-sm border border-red-100">
+      <div className="w-20 h-20 rounded-3xl bg-[#D62839]/15 text-[#D62839] flex items-center justify-center mb-6 shadow-sm border border-[#D62839]/30">
         <ShieldAlert className="w-10 h-10" />
       </div>
 
-      <h1 className="text-4xl font-extrabold text-brand-dark tracking-tight mb-2">
+      <h1 className="text-4xl font-extrabold text-[#F7FAFF] tracking-tight mb-2">
         404 — Page Not Found
       </h1>
-      <p className="text-sm text-brand-muted max-w-md mb-8 leading-relaxed">
+      <p className="text-sm text-[#94B4DB] max-w-md mb-8 leading-relaxed">
         The requested digital banking page or resource does not exist or has been relocated to maintain bank security.
       </p>
 
@@ -28,13 +28,13 @@ export const NotFoundPage = () => {
         <Button variant="outline" size="md" onClick={() => navigate(-1)} icon={ArrowLeft}>
           Go Back
         </Button>
-        <Button variant="primary" size="md" onClick={() => navigate('/dashboard')} icon={Home}>
-          Dashboard
+        <Button variant="primary" size="md" onClick={() => navigate('/')} icon={Home}>
+          Back to Home
         </Button>
       </div>
 
-      <div className="mt-12 text-xs text-brand-muted">
-        SecureBank NetBanking Infrastructure • Protected by 256-bit SSL
+      <div className="mt-12 text-xs text-[#628CBF]">
+        CoinCraft NetBanking Infrastructure • Protected by 256-bit SSL
       </div>
     </div>
   );

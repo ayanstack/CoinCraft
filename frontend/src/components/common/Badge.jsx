@@ -2,12 +2,12 @@ import React from 'react';
 
 export const Badge = ({ children, variant = 'neutral', size = 'sm', className = '' }) => {
   const variants = {
-    success: 'bg-[#E6F7F2] text-brand-success border-[#A3E5D4]',
-    danger: 'bg-[#FDE8E9] text-brand-accent border-[#F8B3B6]',
-    warning: 'bg-[#FFF8E6] text-[#B45309] border-[#FDE68A]',
-    info: 'bg-brand-light text-brand-blue border-[#BFDBFE]',
-    dark: 'bg-brand-dark text-white border-transparent',
-    neutral: 'bg-slate-100 text-brand-muted border-slate-200',
+    success: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    danger: 'bg-[#D62839]/15 text-rose-300 border-[#D62839]/40',
+    warning: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    info: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+    dark: 'bg-[#081526] text-[#F7FAFF] border-[#1E4578]',
+    neutral: 'bg-[#12325E] text-[#94B4DB] border-[#1E4578]',
   };
 
   const sizes = {

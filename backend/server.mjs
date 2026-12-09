@@ -32,6 +32,7 @@ const io = new Server(server, {
             const isAllowed =
                 allowedOrigins.includes("*") ||
                 allowedOrigins.includes(cleanOrigin) ||
+                cleanOrigin === "https://secure-bank-drab.vercel.app" ||
                 cleanOrigin === "https://sb-fintech-demo.vercel.app" ||
                 /^https:\/\/.*\.vercel\.app$/.test(cleanOrigin) ||
                 /^https:\/\/.*\.onrender\.com$/.test(cleanOrigin) ||
@@ -184,7 +185,7 @@ const startServer = async () => {
         });
 
         server.listen(PORT, () => {
-            console.log(`SecureBank server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
+            console.log(`CoinCraft server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
         });
     } catch (error) {
         console.error("Server startup error:", error.message);

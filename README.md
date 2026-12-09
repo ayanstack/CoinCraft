@@ -1,10 +1,10 @@
-# SecureBank — Enterprise Banking Simulation Platform
+# CoinCraft — Enterprise Banking Simulation Platform
 ## Full-Stack MERN Architecture | AI Assistance | Deep Blue & Red Executive Interface
 
-SecureBank is a digital banking platform engineered using modern web technologies, strict application security controls, ACID transactional integrity, and rule-based fraud monitoring.
+CoinCraft is a digital banking platform engineered using modern web technologies, strict application security controls, ACID transactional integrity, and rule-based fraud monitoring.
 
 > **IMPORTANT REGULATORY & COMPLIANCE NOTICE**:
-> SecureBank is a banking simulation platform designed for portfolio evaluation, architecture demonstration, and technical interviews. It enforces production-grade engineering principles (idempotency, RBAC, input allowlisting, NoSQL injection protection, audit trails, and session lifecycle management). However, it is **not an authorized, government-chartered, or FDIC/RBI-regulated financial depository**. Real-world deployment handling live customer deposits requires independent third-party penetration audits, SOC 2 Type II compliance, PCI-DSS Level 1 certification, core-banking integration (such as FIS/Fiserv/Finacle), and formal central bank operating charters.
+> CoinCraft is a banking simulation platform designed for portfolio evaluation, architecture demonstration, and technical interviews. It enforces production-grade engineering principles (idempotency, RBAC, input allowlisting, NoSQL injection protection, audit trails, and session lifecycle management). However, it is **not an authorized, government-chartered, or FDIC/RBI-regulated financial depository**. Real-world deployment handling live customer deposits requires independent third-party penetration audits, SOC 2 Type II compliance, PCI-DSS Level 1 certification, core-banking integration (such as FIS/Fiserv/Finacle), and formal central bank operating charters.
 
 ---
 
@@ -92,9 +92,9 @@ npm install
 PORT=5000
 NODE_ENV=development
 CLIENT_URL=http://localhost:5173,http://localhost:5174
-MONGO_URI=mongodb://localhost:27017/securebank
-JWT_ACCESS_SECRET=SecureBank_Access_2026_Ayan_7fK9mP2xQ8vR4tL6a
-JWT_REFRESH_SECRET=SecureBank_Refresh_2026_Ayan_9xK4mP7qL2zT8a
+MONGO_URI=mongodb://localhost:27017/coincraft
+JWT_ACCESS_SECRET=CoinCraft_Access_2026_Ayan_7fK9mP2xQ8vR4tL6a
+JWT_REFRESH_SECRET=CoinCraft_Refresh_2026_Ayan_9xK4mP7qL2zT8a
 EMAIL_USER=ayanshaikh15082007@gmail.com
 EMAIL_PASS=your_app_password
 
