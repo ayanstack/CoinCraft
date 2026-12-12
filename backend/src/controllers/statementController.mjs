@@ -763,7 +763,7 @@ export const emailAccountStatement = async (req, res) => {
         if (!emailResult?.success) {
             return res.status(502).json({
                 success: false,
-                message: `Email delivery unavailable (${emailResult?.error || emailResult?.message || "SMTP connection timed out"}). Please use Download PDF instead.`,
+                message: `Cloud server blocked outbound SMTP (${emailResult?.error || emailResult?.message || "SMTP timeout"}). Add BREVO_API_KEY on Render for email dispatch, or download your PDF directly.`,
             });
         }
 

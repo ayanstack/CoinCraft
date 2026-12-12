@@ -413,15 +413,24 @@ export const StatementsPage = () => {
       >
         <form onSubmit={handleEmailSubmit} className="space-y-4">
           {emailError && (
-            <div className="p-3 rounded-xl bg-[#D62839]/15 border border-[#D62839]/40 text-xs text-rose-200 space-y-2">
-              <p className="font-semibold">{emailError}</p>
-              <button
-                type="button"
-                onClick={handleDownloadPDF}
-                className="font-bold text-white underline hover:text-amber-300"
-              >
-                Download Official PDF Directly →
-              </button>
+            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 space-y-2.5">
+              <p className="font-semibold leading-relaxed">{emailError}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleDownloadPDF}
+                  className="px-3 py-1.5 rounded-lg bg-[#D62839] hover:bg-[#BA1E2E] text-white font-bold transition-colors cursor-pointer"
+                >
+                  Download Official PDF Now
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadCSV}
+                  className="px-3 py-1.5 rounded-lg bg-[#081526] border border-[#1E4578] hover:border-[#D62839] text-[#F7FAFF] font-semibold transition-colors cursor-pointer"
+                >
+                  Export CSV
+                </button>
+              </div>
             </div>
           )}
 
@@ -434,7 +443,7 @@ export const StatementsPage = () => {
               if (emailError) setEmailError('');
             }}
             icon={Mail}
-            helperText="The statement will be dispatched via CoinCraft Nodemailer SMTP"
+            helperText="Uses HTTPS email API (if configured) or Gmail SMTP; PDF download always works"
             required
           />
 
