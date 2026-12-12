@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { forgotPassword } from '../../features/auth/authSlice';
 import { addToast } from '../../features/ui/uiSlice';
@@ -25,8 +25,9 @@ import {
 export const ForgotPasswordPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(location.state?.email || '');
   const [isLoading, setIsLoading] = useState(false);
   const [loadingDuration, setLoadingDuration] = useState(0);
   const [error, setError] = useState('');

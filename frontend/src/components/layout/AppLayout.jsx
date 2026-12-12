@@ -17,33 +17,38 @@ export const AppLayout = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const hasUser = Boolean(user);
 
-  // Initial data hydration on login / app load
+  // Hydrate profile when authenticated without tearing down sockets on user edits
   useEffect(() => {
-    if (isAuthenticated) {
-      if (!user) {
-        dispatch(fetchCurrentUser());
-      }
-      dispatch(fetchAccounts());
-      dispatch(fetchNotifications());
-
-      // Initialize Socket.IO connection for real-time alerts
-      initializeSocket((notificationData) => {
-        dispatch(addLiveNotification(notificationData));
-        dispatch(
-          addToast({
-            type: 'info',
-            title: notificationData.title || 'New Banking Alert',
-            message: notificationData.message,
-          })
-        );
-      });
+    if (isAuthenticated && !hasUser) {
+      dispatch(fetchCurrentUser());
     }
+  }, [dispatch, isAuthenticated, hasUser]);
+
+  // Initial data hydration & Socket.IO lifecycle on login
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+
+    dispatch(fetchAccounts());
+    dispatch(fetchNotifications());
+
+    // Initialize Socket.IO connection for real-time alerts
+    initializeSocket((notificationData) => {
+      dispatch(addLiveNotification(notificationData));
+      dispatch(
+        addToast({
+          type: 'info',
+          title: notificationData.title || 'New Banking Alert',
+          message: notificationData.message,
+        })
+      );
+    });
 
     return () => {
       disconnectSocket();
     };
-  }, [dispatch, isAuthenticated, user]);
+  }, [dispatch, isAuthenticated]);
 
   // Global listener for session expired event from api.js interceptor
   useEffect(() => {

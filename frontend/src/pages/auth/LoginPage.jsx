@@ -214,6 +214,7 @@ export const LoginPage = () => {
                       <div className="pt-1 flex items-center gap-3">
                         <Link
                           to="/forgot-password"
+                          state={{ email: formData.email }}
                           className="font-bold text-white underline hover:text-amber-300 inline-flex items-center gap-1"
                         >
                           Reset Password <ArrowRight className="w-3 h-3" />
@@ -271,6 +272,7 @@ export const LoginPage = () => {
                 <div className="flex justify-end mt-1.5">
                   <Link
                     to="/forgot-password"
+                    state={{ email: formData.email }}
                     className="text-xs font-semibold text-[#D62839] hover:text-white hover:underline transition-colors"
                   >
                     Forgot Password?

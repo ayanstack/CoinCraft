@@ -43,6 +43,7 @@ export const StatementsPage = () => {
   const [activeTab, setActiveTab] = useState('full'); // 'full' | 'mini'
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [recipientEmail, setRecipientEmail] = useState(user?.email || '');
+  const [emailError, setEmailError] = useState('');
   const [isDownloadingCSV, setIsDownloadingCSV] = useState(false);
   const [isDownloadingPDF, setIsDownloadingPDF] = useState(false);
 
@@ -128,6 +129,7 @@ export const StatementsPage = () => {
   const handleEmailSubmit = async (e) => {
     e.preventDefault();
     if (!recipientEmail.trim()) return;
+    setEmailError('');
 
     const result = await dispatch(
       emailStatement({
@@ -145,12 +147,15 @@ export const StatementsPage = () => {
         })
       );
       setIsEmailModalOpen(false);
+      setEmailError('');
     } else {
+      const msg = result.payload || 'Unable to email account statement.';
+      setEmailError(msg);
       dispatch(
         addToast({
           type: 'error',
           title: 'Email Dispatch Failed',
-          message: result.payload,
+          message: msg,
         })
       );
     }
@@ -298,7 +303,10 @@ export const StatementsPage = () => {
           <Button
             variant="primary"
             size="sm"
-            onClick={() => setIsEmailModalOpen(true)}
+            onClick={() => {
+              setEmailError('');
+              setIsEmailModalOpen(true);
+            }}
             icon={Mail}
             className="text-xs"
           >
@@ -396,16 +404,35 @@ export const StatementsPage = () => {
       {/* Modal: Email Statement */}
       <Modal
         isOpen={isEmailModalOpen}
-        onClose={() => setIsEmailModalOpen(false)}
+        onClose={() => {
+          setIsEmailModalOpen(false);
+          setEmailError('');
+        }}
         title="Email Account Statement"
         description="Receive an official digital copy of your statement directly in your inbox."
       >
         <form onSubmit={handleEmailSubmit} className="space-y-4">
+          {emailError && (
+            <div className="p-3 rounded-xl bg-[#D62839]/15 border border-[#D62839]/40 text-xs text-rose-200 space-y-2">
+              <p className="font-semibold">{emailError}</p>
+              <button
+                type="button"
+                onClick={handleDownloadPDF}
+                className="font-bold text-white underline hover:text-amber-300"
+              >
+                Download Official PDF Directly →
+              </button>
+            </div>
+          )}
+
           <Input
             label="Recipient Email Address"
             type="email"
             value={recipientEmail}
-            onChange={(e) => setRecipientEmail(e.target.value)}
+            onChange={(e) => {
+              setRecipientEmail(e.target.value);
+              if (emailError) setEmailError('');
+            }}
             icon={Mail}
             helperText="The statement will be dispatched via CoinCraft Nodemailer SMTP"
             required
@@ -415,7 +442,10 @@ export const StatementsPage = () => {
             <Button
               variant="outline"
               size="md"
-              onClick={() => setIsEmailModalOpen(false)}
+              onClick={() => {
+                setIsEmailModalOpen(false);
+                setEmailError('');
+              }}
               disabled={isEmailing}
             >
               Cancel

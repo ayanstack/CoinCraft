@@ -7,6 +7,7 @@ import {
     subtractMoney,
 } from "../utils/money.mjs";
 import { TRANSACTION_STATUS } from "../constants/index.mjs";
+import { sendEmail, isEmailConfigured } from "../utils/emailService.mjs";
 
 // Common helpers
 const money = (value) =>
@@ -737,7 +738,7 @@ export const emailAccountStatement = async (req, res) => {
             .select("type amount balanceBefore balanceAfter status reference description createdAt")
             .lean();
 
-        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+        if (!isEmailConfigured()) {
             return res.status(503).json({
                 success: false,
                 message: "Email service is not configured in environment",
@@ -746,18 +747,7 @@ export const emailAccountStatement = async (req, res) => {
 
         const pdfBuffer = await createStatementPDF(account, transactions);
 
-        const nodemailer = (await import("nodemailer")).default;
-
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS,
-            },
-        });
-
-        await transporter.sendMail({
-            from: `"CoinCraft" <${process.env.EMAIL_USER}>`,
+        const emailResult = await sendEmail({
             to: email.trim(),
             subject: "Your CoinCraft Account Statement",
             text: `Your account statement for account ending ${account.accountNumber.slice(-4)} is attached as a PDF.`,
@@ -769,6 +759,13 @@ export const emailAccountStatement = async (req, res) => {
                 },
             ],
         });
+
+        if (!emailResult?.success) {
+            return res.status(502).json({
+                success: false,
+                message: `Email delivery unavailable (${emailResult?.error || emailResult?.message || "SMTP connection timed out"}). Please use Download PDF instead.`,
+            });
+        }
 
         return res.status(200).json({
             success: true,

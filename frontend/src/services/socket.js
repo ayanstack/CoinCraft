@@ -23,12 +23,14 @@ export const initializeSocket = (onNotificationReceived) => {
     return socket;
   }
 
+  const isHostedRender = socketURL.includes('onrender.com');
+
   socket = io(socketURL, {
     auth: { token },
     reconnection: true,
     reconnectionAttempts: 5,
     reconnectionDelay: 2000,
-    transports: ['polling', 'websocket'],
+    transports: isHostedRender ? ['polling'] : ['polling', 'websocket'],
   });
 
   socket.on('connect', () => {
